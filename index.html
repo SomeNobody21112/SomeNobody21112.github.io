@@ -56,7 +56,7 @@
 
 <!-- ░░ NAV ░░ -->
 <header class="nav" id="nav">
-  <nav class="nav__links">
+  <nav class="nav__links" id="menu" aria-label="Main">
     <a href="#work" data-cursor>Work</a>
     <a href="#experience" data-cursor>Path</a>
     <a href="#opensource" data-cursor>Open Source</a>
@@ -65,6 +65,8 @@
   </nav>
   <div class="nav__right">
     <span class="nav__status"><i></i>Available — Nov 2026</span>
+    <button class="nav__cmd" id="cmdBtn" type="button" aria-haspopup="dialog" aria-label="Open command palette (shortcut: /)" title="Command palette ( / )" data-cursor>&gt;_</button>
+    <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <button class="nav__theme" id="themeBtn" type="button" aria-label="Switch to light theme" data-cursor><span class="nav__theme-ico" aria-hidden="true"></span></button>
   </div>
 </header>
@@ -80,32 +82,26 @@
       </div>
 
       <h1 class="hero__title">
-        <span class="l"><span class="w">Sri&nbsp;Ramaanuja</span></span>
+        <span class="l"><span class="w">Sri Ramaanuja</span></span>
         <span class="l"><span class="w"><em>Dasan</em></span></span>
       </h1>
 
       <div class="hero__media">
         <figure class="hero__fig">
           <img src="assets/hero.jpg" alt="Sri Ramaanuja Dasan speaking at a podium" />
+          <canvas class="hero__lens" id="heroLens" aria-hidden="true"></canvas>
           <figcaption>Presenting · 2026</figcaption>
         </figure>
         <div class="hero__say">
-          <p class="hero__role">AI/ML&nbsp;ENGINEER</p>
-          <p class="hero__thesis">I build and ship AI systems end to end — from vision-language document accessibility used daily by real teams, to blind radio-signal decoding, to bit-exact model quantization merged into llama.cpp.</p>
+          <p class="hero__role">AI/ML engineer · Chennai</p>
+          <p class="hero__thesis">I build AI systems end to end and put them in front of real users.</p>
+          <p class="hero__proof">RAWRS took document remediation at WinVinaya from about 3 hours to 10–20 minutes. My quantization code is merged into llama.cpp.</p>
           <a class="link-cta" href="#work" data-cursor><span>Selected work</span><i>↓</i></a>
         </div>
       </div>
     </div>
     <div class="hero__scroll" aria-hidden="true"><i></i><span>Scroll</span></div>
   </section>
-
-  <!-- ░░ MARQUEE ░░ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Vision-Language</span><em>·</em><span>GGUF Quantization</span><em>·</em><span>Signal Decoding</span><em>·</em><span>Survival Analysis</span><em>·</em><span>Document AI</span><em>·</em>
-      <span>Vision-Language</span><em>·</em><span>GGUF Quantization</span><em>·</em><span>Signal Decoding</span><em>·</em><span>Survival Analysis</span><em>·</em><span>Document AI</span><em>·</em>
-    </div>
-  </div>
 
   <!-- ░░ WORK (horizontal gallery) ░░ -->
   <section class="work" id="work">
@@ -119,7 +115,8 @@
         <ul class="work__track" id="workTrack">
           <li class="work-card">
             <a href="work/rawrs.html" data-cursor="view">
-              <span class="work-card__media"><img src="assets/work-rawrs.jpg" alt="RAWRS validation workstation" loading="lazy" /></span>
+              <span class="work-card__result">3h → 15m</span>
+              <span class="work-card__media"><img src="assets/work-rawrs.jpg" alt="RAWRS validation workstation" loading="lazy" style="view-transition-name:shot-rawrs" /></span>
               <span class="work-card__row"><span class="work-card__no">01</span><span class="work-card__stack">Qwen2.5-VL · FastAPI · React</span></span>
               <span class="work-card__name">RAWRS</span>
               <span class="work-card__desc">Vision-language document accessibility — used daily at WinVinaya. PDFs → accessible DOCX, ~3h to 10–20 min.</span>
@@ -128,7 +125,8 @@
           </li>
           <li class="work-card">
             <a href="work/thadam.html" data-cursor="view">
-              <span class="work-card__media"><img src="assets/work-thadam.jpg" alt="Thadam technical approach diagram" loading="lazy" /></span>
+              <span class="work-card__result">476,781 events</span>
+              <span class="work-card__media"><img src="assets/work-thadam.jpg" alt="Thadam technical approach diagram" loading="lazy" style="view-transition-name:shot-thadam" /></span>
               <span class="work-card__row"><span class="work-card__no">02</span><span class="work-card__stack">Sentence Transformers · lifelines</span></span>
               <span class="work-card__name">Thadam</span>
               <span class="work-card__desc">Audit intelligence over 476,781 lifecycle events. Led a team of 6. Risk scores for inspectors, never verdicts.</span>
@@ -137,7 +135,8 @@
           </li>
           <li class="work-card">
             <a href="work/ichnova.html" data-cursor="view">
-              <span class="work-card__media work-card__media--mark"><img src="assets/work-ichnova.png" alt="ICHNOVA emblem" loading="lazy" /></span>
+              <span class="work-card__result">30/30 decoded</span>
+              <span class="work-card__media work-card__media--mark"><img src="assets/work-ichnova.png" alt="ICHNOVA emblem" loading="lazy" style="view-transition-name:shot-ichnova" /></span>
               <span class="work-card__row"><span class="work-card__no">03</span><span class="work-card__stack">NumPy · SciPy · Viterbi</span></span>
               <span class="work-card__name">ICHNOVA</span>
               <span class="work-card__desc">Blind radio-signal decoder, built from first principles. 30/30 held-out, zero false accepts. Verified on real signals.</span>
@@ -146,25 +145,6 @@
           </li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- ░░ INTERACTIVE SHELL ░░ -->
-  <section class="shell" id="shell">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-head__idx">— Playground</p>
-        <h2 class="sec-head__title">Poke around in<br>my <em>shell.</em></h2>
-      </header>
-      <div class="cli" id="cli" data-reveal>
-        <div class="cli__bar"><i></i><i></i><i></i><em>visitor@srd — zsh</em></div>
-        <div class="cli__screen" id="cliScreen" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
-        <form class="cli__form" id="cliForm" autocomplete="off">
-          <label class="cli__prompt" for="cliInput">visitor@srd<b>:</b>~<b>$</b></label>
-          <input class="cli__input" id="cliInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command" />
-        </form>
-      </div>
-      <p class="cli__hint">try <code>help</code>, <code>ls</code>, <code>open rawrs</code>, <code>neofetch</code> &nbsp;·&nbsp; ↑/↓ history · Tab completes</p>
     </div>
   </section>
 
@@ -194,6 +174,12 @@
         </div>
       </div>
     </div>
+    <div class="wrap"><div class="stats__grid">
+      <div class="stat" data-reveal><span class="stat__num" data-count="3" data-suffix="h→15m">3h→15m</span><span class="stat__label">Remediation time cut with RAWRS</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="1296" data-suffix="">1,296</span><span class="stat__label">Tests gating every RAWRS change</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="476781" data-suffix="">476,781</span><span class="stat__label">Lifecycle events analysed in Thadam</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="30" data-suffix="/30">30/30</span><span class="stat__label">Signals decoded, 0 false accepts</span></div>
+    </div></div>
   </section>
 
   <!-- ░░ CAPABILITIES ░░ -->
@@ -201,7 +187,7 @@
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-head__idx">— What I do</p>
-        <h2 class="sec-head__title">How I'm <em>useful.</em></h2>
+        <h2 class="sec-head__title">How I'm useful.</h2>
       </header>
       <div class="caps__grid">
         <article class="cap" data-reveal>
@@ -209,64 +195,40 @@
           <h3 class="cap__h">Applied ML &amp; LLMs</h3>
           <p class="cap__p">Vision-language pipelines, sentence embeddings, anomaly detection and survival models — measured against benchmarks and held-out sets, never vibes.</p>
           <span class="cap__proof"><i>return</i> RAWRS — shipped to WinVinaya, daily</span>
+          <p class="cap__tools">Qwen2.5-VL · Sentence Transformers · scikit-learn · Docling · Surya OCR · PyMuPDF · python-docx · WCAG 2.x</p>
         </article>
         <article class="cap" data-reveal>
           <span class="cap__sig"><b>def</b> ship_end_to_end<span class="cap__par">()</span><span class="cap__k">02</span></span>
           <h3 class="cap__h">End-to-end delivery</h3>
           <p class="cap__p">Data pipeline → API → UI, by one person: FastAPI + Pydantic on the back, React + TypeScript on the front, Docker and CI around it.</p>
           <span class="cap__proof"><i>return</i> idea &rarr; production, one hand on it</span>
+          <p class="cap__tools">Python · TypeScript · FastAPI · Pydantic · React · Next.js · Tailwind · Docker · Vercel · Firebase</p>
         </article>
         <article class="cap" data-reveal>
           <span class="cap__sig"><b>def</b> build_from_scratch<span class="cap__par">()</span><span class="cap__k">03</span></span>
           <h3 class="cap__h">First-principles systems</h3>
           <p class="cap__p">When there's no library for it, I build the hard part myself — Viterbi decoders, bit-exact quantization, statistical significance tests.</p>
           <span class="cap__proof"><i>return</i> ICHNOVA — 30/30, 0 false accepts</span>
+          <p class="cap__tools">NumPy · SciPy · pandas · survival analysis · Viterbi · cumulants</p>
         </article>
         <article class="cap" data-reveal>
           <span class="cap__sig"><b>def</b> contribute<span class="cap__par">()</span><span class="cap__k">04</span></span>
           <h3 class="cap__h">Open-source infra</h3>
           <p class="cap__p">I contribute to the tools I use. I read code I didn't write and leave it better than I found it.</p>
           <span class="cap__proof"><i>return</i> llama.cpp #30630 — merged</span>
+          <p class="cap__tools">GGUF quantization · Git · CI · pytest</p>
         </article>
       </div>
     </div>
   </section>
 
 
-  <!-- ░░ STACK ░░ -->
-  <section class="stack" id="stack">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-head__idx">— the toolbox</p>
-        <h2 class="sec-head__title">What I build <em>with.</em></h2>
-      </header>
-      <div class="stack__grid">
-        <div class="stack__col" data-reveal>
-          <p class="stack__k">AI / ML</p>
-          <ul class="stack__list"><li>Qwen2.5-VL</li><li>Sentence Transformers</li><li>scikit-learn</li><li>GGUF quantization</li><li>Survival analysis</li><li>Viterbi / cumulants</li></ul>
-        </div>
-        <div class="stack__col" data-reveal>
-          <p class="stack__k">Languages &amp; frameworks</p>
-          <ul class="stack__list"><li>Python</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>FastAPI</li><li>Pydantic</li><li>Tailwind</li></ul>
-        </div>
-        <div class="stack__col" data-reveal>
-          <p class="stack__k">Data &amp; documents</p>
-          <ul class="stack__list"><li>NumPy</li><li>SciPy</li><li>pandas</li><li>Docling</li><li>PyMuPDF</li><li>Surya OCR</li><li>python-docx</li><li>WCAG 2.x</li></ul>
-        </div>
-        <div class="stack__col" data-reveal>
-          <p class="stack__k">Tooling</p>
-          <ul class="stack__list"><li>Git</li><li>Docker</li><li>CI</li><li>pytest</li><li>Vercel</li><li>Firebase</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ░░ EXPERIENCE (timeline) ░░ -->
   <section class="xp" id="experience">
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-head__idx">— the path so far</p>
-        <h2 class="sec-head__title">How I got <em>here.</em></h2>
+        <h2 class="sec-head__title">How I got here.</h2>
       </header>
       <ol class="xp__line">
         <li class="xp__item" data-reveal>
@@ -306,28 +268,12 @@
     </div>
   </section>
 
-  <!-- ░░ ASCII PORTRAIT (interactive) ░░ -->
-  <section class="ascii" id="ascii" aria-label="Interactive ASCII portrait">
-    <div class="wrap ascii__wrap">
-      <div class="ascii__copy" data-reveal>
-        <p class="sec-head__idx">— the one you're looking at</p>
-        <h2 class="sec-head__title">Built to <em>ship.</em></h2>
-        <p class="ascii__p">Second year of CSE, already in production a real company runs on. I decode radio from nothing but the raw signal, and I merged into llama.cpp while most people are still fixing their first bug. No demos, no maybes — I build it, then make it prove itself. Move across the frame; it sharpens where you look.</p>
-        <p class="ascii__legend" aria-hidden="true"><span> .:-=+*</span>#%@&nbsp;→&nbsp;luminance</p>
-      </div>
-      <div class="ascii__stage" id="asciiStage">
-        <canvas class="ascii__canvas" id="asciiCanvas" role="img" aria-label="ASCII rendering of Sri Ramaanuja Dasan"></canvas>
-      </div>
-    </div>
-    <img id="asciiSrc" src="assets/face.jpg" alt="" aria-hidden="true" hidden />
-  </section>
-
   <!-- ░░ OPEN SOURCE ░░ -->
   <section class="os" id="opensource">
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-head__idx">04 — Open Source</p>
-        <h2 class="sec-head__title">Contributing to the<br>infra I <em>use.</em></h2>
+        <h2 class="sec-head__title">Contributing to the<br>infra I use.</h2>
       </header>
       <a class="os-card" href="https://github.com/ggml-org/llama.cpp/pull/30630" target="_blank" rel="noopener" data-cursor="view" data-reveal>
         <div class="os-card__head">
@@ -338,6 +284,12 @@
         <p class="os-card__body">Added 1-bit and 2-bit GGUF de/quantization to the Python library so tools can load models (e.g. Bonsai) that previously failed with <code>NotImplementedError</code>. Matched the C reference bit for bit — 66/66 checks across 27 quant types.</p>
         <span class="os-card__cta">Read the PR ↗</span>
       </a>
+      <figure class="quant" aria-label="Live weight quantization">
+        <div class="quant__stage" id="quantStage">
+          <canvas class="quant__cv" id="quantCv" role="img" aria-label="Weights quantizing from float32 to 2-bit"></canvas>
+        </div>
+        <figcaption class="quant__hint">The merged PR, running: a plane of float32 weights folding block by block onto four 2-bit levels { 00 01 10 11 }, one scale per block. About sixteen times lighter.</figcaption>
+      </figure>
       <ul class="os-list" data-reveal>
         <li><a href="https://github.com/anthropics/claude-agent-sdk-python/pull/1398" target="_blank" rel="noopener" data-cursor>
           <span class="os-list__repo">anthropics / claude-agent-sdk-python</span>
@@ -359,68 +311,17 @@
           <span class="os-list__title">Getting 1-bit and 2-bit models to load in llama.cpp's gguf-py</span>
           <span class="os-list__state">Read ↗</span></a></li>
       </ul>
+      <p class="gh-line" id="ghStats">Live from GitHub: <span data-gh="repos">—</span> public repos · <span data-gh="langs">—</span> languages · last push <span data-gh="active">—</span> · since <span data-gh="since">—</span></p>
     </div>
   </section>
 
-  <!-- ░░ GITHUB (live) ░░ -->
-  <section class="gh" id="github" aria-label="Live GitHub activity">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-head__idx">— live from GitHub</p>
-        <h2 class="sec-head__title">Receipts, <em>fetched live.</em></h2>
-      </header>
-      <div class="gh__stats" id="ghStats" data-reveal>
-        <div class="gh__stat"><span class="gh__num" data-gh="repos">—</span><span class="gh__label">Public repos</span></div>
-        <div class="gh__stat"><span class="gh__num" data-gh="langs">—</span><span class="gh__label">Languages shipped</span></div>
-        <div class="gh__stat"><span class="gh__num" data-gh="active">—</span><span class="gh__label">Last pushed</span></div>
-        <div class="gh__stat"><span class="gh__num" data-gh="since">—</span><span class="gh__label">On GitHub since</span></div>
-      </div>
-      <ul class="gh__repos" id="ghRepos" aria-live="polite"></ul>
-      <p class="gh__note" id="ghNote">fetching @SomeNobody21112 …</p>
-    </div>
-  </section>
-
-  <!-- ░░ LIVE QUANTIZATION (watch) ░░ -->
-  <section class="quant" id="quant" aria-label="Live weight quantization">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="sec-head__idx">— the merge, running</p>
-        <h2 class="sec-head__title">Float32, folding<br>to <em>two bits.</em></h2>
-        <p class="quant__p">The quantizer I shipped to <a href="https://github.com/ggml-org/llama.cpp/pull/30630" target="_blank" rel="noopener">llama.cpp</a>, made visible: a plane of 32-bit weights collapsing block by block onto just four levels — the whole trick behind <code>Q2_0</code>. A model gets roughly sixteen times lighter, and still speaks.</p>
-      </header>
-      <div class="quant__stage" id="quantStage" data-reveal>
-        <canvas class="quant__cv" id="quantCv" role="img" aria-label="Weights quantizing from float32 to 2-bit"></canvas>
-      </div>
-      <p class="quant__hint" aria-hidden="true">float32 · continuous → 2-bit · four levels { 00 01 10 11 } · one scale per block</p>
-    </div>
-  </section>
-
-  <!-- ░░ STATS ░░ -->
-  <section class="stats" id="stats">
-    <div class="wrap"><div class="stats__grid">
-      <div class="stat" data-reveal><span class="stat__num" data-count="3" data-suffix="h→15m">3h→15m</span><span class="stat__label">Remediation time cut with RAWRS</span></div>
-      <div class="stat" data-reveal><span class="stat__num" data-count="1296" data-suffix="">1,296</span><span class="stat__label">Tests gating every RAWRS change</span></div>
-      <div class="stat" data-reveal><span class="stat__num" data-count="476781" data-suffix="">476,781</span><span class="stat__label">Lifecycle events analysed in Thadam</span></div>
-      <div class="stat" data-reveal><span class="stat__num" data-count="30" data-suffix="/30">30/30</span><span class="stat__label">Signals decoded, 0 false accepts</span></div>
-    </div></div>
-  </section>
-
-  <!-- ░░ AMBIENT FIELD + Vladimir's world — he sleeps on the field box, then darts to his house ░░ -->
+  <!-- ░░ Vladimir's world — he naps on his heading, then darts to his house ░░ -->
   <div class="cat-world" id="catWorld">
-  <section class="field" id="field" aria-label="Interactive particle field">
-    <canvas class="field__canvas" id="fieldCanvas" aria-hidden="true"></canvas>
-    <div class="field__overlay">
-      <p class="field__eyebrow">— always cooking</p>
-      <h2 class="field__title">The next one's <em>loading…</em></h2>
-      <p class="field__hint">move your cursor through it</p>
-    </div>
-  </section>
-
   <!-- ░░ VLADIMIR — pet cat play area ░░ -->
   <section class="catyard" id="catyard" aria-label="Vladimir the cat — play area">
     <div class="wrap">
       <p class="sec-head__idx">— you reached the end, comrade</p>
-      <h2 class="sec-head__title">Meet <em>Vladimir.</em></h2>
+      <h2 class="catyard__nap">Meet Vladimir.</h2>
       <p class="catyard__sub">Vladimir “Longcat” Pawtin — a communist black cat, allegedly both alive and dead. Pet him, feed him, point the laser, or ask him anything about me.</p>
 
       <div class="cat-floor" id="catStage">
@@ -482,6 +383,18 @@
   </section>
 
 </main>
+
+<dialog class="cmdk" id="cmdk" aria-label="Command palette">
+<div class="cli" id="cli">
+    <div class="cli__bar"><i></i><i></i><i></i><em>visitor@srd — zsh</em></div>
+    <div class="cli__screen" id="cliScreen" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
+    <form class="cli__form" id="cliForm" autocomplete="off">
+      <label class="cli__prompt" for="cliInput">visitor@srd<b>:</b>~<b>$</b></label>
+      <input class="cli__input" id="cliInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command" />
+    </form>
+  </div>
+  <p class="cli__hint">Esc closes &nbsp;·&nbsp; try <code>help</code>, <code>ls</code>, <code>open rawrs</code>, <code>neofetch</code> &nbsp;·&nbsp; ↑/↓ history · Tab completes</p>
+</dialog>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

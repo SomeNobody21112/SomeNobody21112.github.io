@@ -25,7 +25,8 @@
     root.style.setProperty("--ink-x", x + "px");
     root.style.setProperty("--ink-y", y + "px");
     root.style.setProperty("--ink-d", Math.ceil(far * 3.4) + "px"); // blot's inner edge sits at ~30% of its box
-    document.startViewTransition(flip);
+    root.classList.add("ink");
+    document.startViewTransition(flip).finished.finally(function () { root.classList.remove("ink"); });
   });
 })();
 
@@ -43,6 +44,14 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  var menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+  if (menuBtn && nav) {
+    var setMenu = function (open) { nav.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); menuBtn.textContent = open ? "Close" : "Menu"; };
+    menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+    document.querySelectorAll("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+
   function showImages() {
     document.querySelectorAll(".loader__img, .hero__fig img").forEach(function (im) {
       im.style.clipPath = "inset(0 0 0 0)";
@@ -57,9 +66,8 @@
     initCursor();
     initShell();
     initTerminalType();
-    initField();
     initWork();
-    initAscii();
+    initLens();
     initQuant();
     initGithub();
     return;
@@ -67,7 +75,6 @@
 
   G.registerPlugin(ST);
   initShell();
-  initField();
 
   /* ================= LENIS smooth scroll ================= */
   var lenis = null;
@@ -112,6 +119,8 @@
     .to(loader, { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, 2.0)
     .add(startHero, 2.2)
     .set(loader, { display: "none" });
+  // coming back from a case study: skip the boot sequence, keep it one continuous site
+  if (document.referrer.indexOf(location.origin) === 0) tl.progress(1);
 
   function startHero() {
     var h = G.timeline({ defaults: { ease: "power4.out" } });
@@ -126,33 +135,11 @@
   initLenis();
 
   /* ================= scroll reveals ================= */
-  G.utils.toArray("[data-reveal]").forEach(function (el) {
-    G.from(el, { y: 44, opacity: 0, duration: 1.0, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%" } });
+  G.utils.toArray("[data-reveal], .sec-head__title, .about__h, .catyard__nap").forEach(function (el) {
+    G.from(el, { y: 24, opacity: 0, duration: 0.7, ease: "expo.out",
+      scrollTrigger: { trigger: el, start: "top 90%" } });
   });
 
-  /* section-head titles: slide in from alternating sides, settle at natural spot.
-     A per-frame ticker check (NOT ScrollTrigger, NOT IntersectionObserver): the pinned
-     gallery distorts ScrollTrigger's scroll math, and IO drops headings when Lenis
-     momentum jumps past them between samples. The ticker runs every frame during that
-     momentum, so every heading reliably slides as its top crosses the fold. */
-  var sweepPending = [];
-  G.utils.toArray(".sec-head__title, .about__h").forEach(function (el, i) {
-    el.style.setProperty("--amp", (i % 2 ? 1 : -1) * (matchMedia("(max-width:760px)").matches ? 12 : 22) + "vw");
-    el.classList.add("is-sweep");
-    sweepPending.push(el);
-  });
-  function sweepCheck() {
-    var line = innerHeight * 0.95;                      // start the glide as the top just enters, so it's settling by the time it's in view
-    for (var j = sweepPending.length - 1; j >= 0; j--) {
-      if (sweepPending[j].getBoundingClientRect().top < line) {
-        sweepPending[j].classList.add("is-in");
-        sweepPending.splice(j, 1);
-      }
-    }
-    if (!sweepPending.length) G.ticker.remove(sweepCheck);
-  }
-  if (sweepPending.length) G.ticker.add(sweepCheck);
   G.utils.toArray(".contact__big .w").forEach(function (el) {
     G.from(el, { yPercent: 118, duration: 1.1, ease: "power4.out",
       scrollTrigger: { trigger: el, start: "top 92%" } });
@@ -168,10 +155,6 @@
       scrollTrigger: { trigger: el, start: "top 92%" },
       onUpdate: function () { el.textContent = Math.round(o.v).toLocaleString("en-US") + suffix; } });
   });
-
-  /* ================= hero image parallax ================= */
-  G.to(".hero__fig img", { yPercent: -8, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   /* ================= custom cursor ================= */
   function initCursor() {
@@ -196,10 +179,9 @@
   }
   initCursor();
   initWork();
-  initAscii();
+  initLens();
   initQuant();
   initGithub();
-  initObys();
 
   /* ================= code terminal typewriter ================= */
   initTerminalType();
@@ -249,12 +231,12 @@
     function prompt(cmd) { out('<span class="mut">visitor@srd:~$</span> <span class="cmd">' + esc(cmd) + "</span>"); }
 
     var projects = {
-      rawrs: ["RAWRS", "vision-language document accessibility · daily at WinVinaya", "https://github.com/winvinayainfosystemsindia/RAWRS---V1"],
-      thadam: ["Thadam", "audit intelligence over 476,781 lifecycle events", "https://github.com/SomeNobody21112/Thadam"],
-      ichnova: ["ICHNOVA", "blind radio-signal decoder, 30/30 held-out", "https://github.com/SomeNobody21112/ICHNOVA"],
+      rawrs: ["RAWRS", "vision-language document accessibility · daily at WinVinaya", "work/rawrs.html"],
+      thadam: ["Thadam", "audit intelligence over 476,781 lifecycle events", "work/thadam.html"],
+      ichnova: ["ICHNOVA", "blind radio-signal decoder, 30/30 held-out", "work/ichnova.html"],
       llama: ["llama.cpp #30630", "merged NumPy Q1_0/Q2_0 GGUF quantization", "https://github.com/ggml-org/llama.cpp/pull/30630"]
     };
-    function go(url) { try { window.open(url, "_blank", "noopener"); } catch (e) {} }
+    function go(url) { if (/^work\//.test(url)) { location.href = url; return; } try { window.open(url, "_blank", "noopener"); } catch (e) {} }
 
     function neofetch() {
       var art = ["   ____  ____  ____", "  / ___||  _ \\|  _ \\", "  \\___ \\| |_) | | | |", "   ___) |  _ <| |_| |", "  |____/|_| \\_\\____/"];
@@ -273,6 +255,8 @@
           '  <span class="cmd">open</span> &lt;x&gt;   open one (rawrs · thadam · ichnova · llama)',
           '  <span class="cmd">skills</span>     the toolkit',
           '  <span class="cmd">contact</span>    where to find me',
+          '  <span class="cmd">goto</span> &lt;x&gt;   jump to work · about · path · oss · cat · contact',
+          '  <span class="cmd">theme</span>      switch light / dark',
           '  <span class="cmd">neofetch</span>   system info',
           '  <span class="cmd">clear</span>      clear the screen'].join("\n");
       },
@@ -283,7 +267,7 @@
         if (!a) return "usage: open &lt;rawrs|thadam|ichnova|llama&gt;";
         var p = projects[a.toLowerCase()];
         if (!p) return "not found: " + esc(a) + " — try: " + Object.keys(projects).join(", ");
-        go(p[2]); return 'opening <a href="' + p[2] + '" target="_blank" rel="noopener">' + esc(p[0]) + "</a> …";
+        go(p[2]); return 'opening <a href="' + p[2] + '">' + esc(p[0]) + "</a> …";
       },
       skills: function () {
         return ['<span class="mut">ml   </span> Qwen2.5-VL · embeddings · anomaly/survival · GGUF quant',
@@ -302,6 +286,15 @@
       github: function () { go("https://github.com/SomeNobody21112"); return "opening GitHub …"; },
       linkedin: function () { go("https://linkedin.com/in/sri-ramaanuja-dasan"); return "opening LinkedIn …"; },
       neofetch: function () { return neofetch(); },
+      goto: function (a) {
+        var ids = { work: "work", about: "about", path: "experience", oss: "opensource", cat: "catyard", contact: "contact" };
+        var el = document.getElementById(ids[(a || "").toLowerCase()]);
+        if (!el) return "usage: goto &lt;" + Object.keys(ids).join("|") + "&gt;";
+        var dlg = document.getElementById("cmdk"); if (dlg && dlg.open) dlg.close();
+        if (lenis) lenis.scrollTo(el); else el.scrollIntoView();
+        return "→ " + esc(a);
+      },
+      theme: function () { var b = document.getElementById("themeBtn"); if (b) b.click(); return "theme switched."; },
       echo: function (a) { return esc(a || ""); },
       date: function () { return esc(new Date().toString()); },
       sudo: function () { return "nice try. this incident will be reported. 🙂"; },
@@ -348,72 +341,17 @@
     }
 
     out('<span class="mut"># srd.sh — interactive shell. type </span><span class="cmd">help</span><span class="mut"> to begin.</span>');
-  }
 
-  /* ================= ambient flow field (section) ================= */
-  function initField() {
-    var cv = document.getElementById("fieldCanvas");
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d");
-    var dpr = Math.min(1.6, window.devicePixelRatio || 1);
-    var sec = document.getElementById("field");
-    var W = 0, H = 0;
-    // colors follow the theme: dark backdrop + light particles, or light backdrop + dark particles
-    function colors() {
-      var lt = document.documentElement.getAttribute("data-theme") === "light";
-      return lt
-        ? { base: "#e7e4db", fade: "rgba(231,228,219,.085)", dot: "rgba(14,12,9,.4)", stat: "rgba(14,12,9,.32)" }
-        : { base: "#060606", fade: "rgba(6,6,6,.072)",       dot: "rgba(236,233,227,.16)", stat: "rgba(236,233,227,.14)" };
-    }
-    var col = colors();
-    function size() {
-      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
-      cv.width = Math.max(1, Math.floor(W * dpr)); cv.height = Math.max(1, Math.floor(H * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = col.base; ctx.fillRect(0, 0, W, H);
-    }
-    size();
-    window.addEventListener("themechange", function () { col = colors(); size(); });
-    // layered-sine pseudo-noise field (cheap, no library)
-    function ang(x, y, t) { return (Math.sin(x * 0.0016 + t * 0.0003) + Math.cos(y * 0.0015 - t * 0.00024) + Math.sin((x + y) * 0.0009 + t * 0.0004)) * 1.7; }
-
-    if (reduce) { // static etched field, no animation
-      ctx.strokeStyle = col.stat; ctx.lineWidth = 1;
-      for (var i = 0; i < 2200; i++) { var x = Math.random() * W, y = Math.random() * H, a = ang(x, y, 0); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 7, y + Math.sin(a) * 7); ctx.stroke(); }
-      return;
-    }
-
-    var mouse = { x: -1e4, y: -1e4 };
-    if (sec) {
-      sec.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-      sec.addEventListener("mouseleave", function () { mouse.x = mouse.y = -1e4; });
-    }
-    var n = Math.min(1100, Math.floor(W * H / 1600)), ps = [];
-    for (var k = 0; k < n; k++) ps.push({ x: Math.random() * W, y: Math.random() * H, life: Math.random() * 180 | 0 });
-    var t = 0, raf = 0, running = false;
-    function frame() {
-      if (!running) return;
-      t++;
-      ctx.fillStyle = col.fade; ctx.fillRect(0, 0, W, H);
-      for (var i = 0; i < ps.length; i++) {
-        var p = ps[i], px = p.x, py = p.y, a = ang(p.x, p.y, t);
-        var vx = Math.cos(a) * 1.1, vy = Math.sin(a) * 1.1;
-        var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy, near = d2 < 22000;
-        if (near) { var d = Math.sqrt(d2) || 1, f = (1 - d / 148) * 2.6; vx += dx / d * f; vy += dy / d * f; }
-        p.x += vx; p.y += vy; p.life--;
-        if (p.life < 0 || p.x < 0 || p.x > W || p.y < 0 || p.y > H) { p.x = Math.random() * W; p.y = Math.random() * H; p.life = 60 + (Math.random() * 160 | 0); continue; }
-        ctx.strokeStyle = near ? "rgba(255,38,52,.95)" : col.dot;
-        ctx.lineWidth = near ? 1.8 : 0.8;
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
-      }
-      raf = requestAnimationFrame(frame);
-    }
-    function start() { if (!running) { running = true; frame(); } }
-    function stop() { running = false; cancelAnimationFrame(raf); }
-    if ("IntersectionObserver" in window && sec) {
-      new IntersectionObserver(function (en) { en.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.02 }).observe(sec);
-    } else { start(); }
-    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(size, 200); });
+    // the shell lives in a native <dialog>: focus trap, Esc and top layer for free
+    var dlg = document.getElementById("cmdk"), btn = document.getElementById("cmdBtn");
+    if (!dlg || !dlg.showModal) return;
+    function openCmd() { if (!dlg.open) { dlg.showModal(); input.focus(); } }
+    if (btn) btn.addEventListener("click", openCmd);
+    document.addEventListener("keydown", function (e) {
+      var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+      if (e.key === "/" && !typing && !dlg.open) { e.preventDefault(); openCmd(); }
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); // backdrop
   }
 
   /* ================= work — horizontal gallery ================= */
@@ -433,111 +371,83 @@
         pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } });
   }
 
-  /* ================= Obys motion: velocity weight + card skew ================= */
-  function initObys() {
-    if (!G || reduce) return;
-    var root = document.documentElement;
-    var cards = G.utils.toArray(".work-card");
-    var setSkew = cards.map(function (c) { return G.quickSetter(c, "skewX", "deg"); });
-    if (!lenis) { // native fallback velocity
-      var last = pageYOffset, lt = performance.now();
-      addEventListener("scroll", function () {
-        var y = pageYOffset, now = performance.now(), dt = Math.max(16, now - lt);
-        scrollVel = (y - last) / dt * 16; last = y; lt = now;
-      }, { passive: true });
+  /* ================= hero ASCII lens =================
+     The photo stays a still image. Under the cursor, a soft circle of it turns into
+     characters (brightness -> glyph), with a thin red rim. Raw WebGL, no library;
+     renders only while the lens is open. Off for touch, reduced motion, no WebGL. */
+  function initLens() {
+    var cv = document.getElementById("heroLens"), fig = cv && cv.parentNode, img = fig && fig.querySelector("img");
+    if (!cv || !img || !fine || reduce) return;
+    var gl = cv.getContext("webgl", { premultipliedAlpha: false, antialias: false });
+    if (!gl) return;
+    var CH = " .:-=+*#%@", CELL = 9, RAD = 150, N = CH.length;
+    var VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    var FS = [
+      "precision mediump float;",
+      "uniform sampler2D uImg,uGlyph;uniform vec2 uRes,uMouse,uScale,uOff;uniform float uR,uCell,uN;",
+      "vec3 photo(vec2 uv){return texture2D(uImg,uOff+uv*uScale).rgb;}",
+      "void main(){",
+      " vec2 f=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);",
+      " float d=distance(f,uMouse), m=1.-smoothstep(uR*.55,uR,d);",
+      " vec3 base=photo(f/uRes);",
+      " if(m<=0.){gl_FragColor=vec4(base,1.);return;}",
+      " vec2 cell=floor(f/uCell), c=(cell+.5)*uCell;",
+      " float l=pow(dot(photo(c/uRes),vec3(.299,.587,.114)),.6);",  // lift the dark photo's midtones
+      " float i=floor(clamp(l,0.,.999)*uN); vec2 q=fract(f/uCell);",
+      " float a=texture2D(uGlyph,vec2((i+q.x)/uN,q.y)).a;",
+      " vec3 ink=vec3(.925,.914,.89), bg=vec3(.04);",
+      " float rim=smoothstep(uR*.6,uR*.86,d)*(1.-smoothstep(uR*.86,uR,d));",
+      " vec3 asc=mix(bg,mix(ink,vec3(.9,.14,.23),rim),a);",
+      " gl_FragColor=vec4(mix(base,asc,m),1.);",
+      "}"].join("\n");
+    function sh(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    function U(n) { return gl.getUniformLocation(pr, n); }
+    function tex(unit, src) {
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     }
-    var kw = 300, skew = 0;
-    G.ticker.add(function () {
-      var v = scrollVel, av = Math.min(Math.abs(v), 45);
-      kw += (300 + Math.min(av * 4.2, 165) - kw) * 0.1;
-      root.style.setProperty("--kw", kw.toFixed(0));
-      var ts = Math.max(-4.5, Math.min(4.5, v * 0.05));
-      skew += (ts - skew) * 0.12;
-      for (var i = 0; i < setSkew.length; i++) setSkew[i](skew);
-    });
-  }
-
-  /* ================= interactive ASCII portrait ================= */
-  function initAscii() {
-    var cv = document.getElementById("asciiCanvas"),
-        stage = document.getElementById("asciiStage"),
-        src = document.getElementById("asciiSrc");
-    if (!cv || !cv.getContext || !stage || !src) return;
-    var ctx = cv.getContext("2d");
-    var ramp = " .:-=+*#%@";
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var cols = 0, rows = 0, cw = 0, ch = 0, data = null, W = 0, H = 0, ready = false;
-    var mouse = { x: -1e4, y: -1e4, on: false };
-
-    function lum(i) { return (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114) / 255; }
-    function sample() {
-      if (!src.naturalWidth) return false;
-      var oc = document.createElement("canvas"); oc.width = cols; oc.height = rows;
-      var o = oc.getContext("2d");
-      var ir = src.naturalWidth / src.naturalHeight, gr = cols / rows, sw, sh, sx, sy;
-      if (ir > gr) { sh = src.naturalHeight; sw = sh * gr; sx = (src.naturalWidth - sw) / 2; sy = 0; }
-      else { sw = src.naturalWidth; sh = sw / gr; sx = 0; sy = (src.naturalHeight - sh) / 2; }
-      o.drawImage(src, sx, sy, sw, sh, 0, 0, cols, rows);
-      data = o.getImageData(0, 0, cols, rows).data; return true;
-    }
+    // glyph atlas: the ten characters side by side, white on transparent
+    var at = document.createElement("canvas"), G2 = 48; at.width = G2 * N; at.height = G2;
+    var ax = at.getContext("2d"); ax.fillStyle = "#fff"; ax.textAlign = "center"; ax.textBaseline = "middle";
+    ax.font = "500 " + Math.round(G2 * 0.82) + "px " + MONO;
+    for (var k = 0; k < N; k++) ax.fillText(CH[k], k * G2 + G2 / 2, G2 / 2 + 2);
+    var ready = false;
+    function load() { if (ready || !img.naturalWidth) return; tex(0, img); tex(1, at); gl.uniform1i(U("uImg"), 0); gl.uniform1i(U("uGlyph"), 1); ready = true; size(); }
+    var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
     function size() {
-      var r = stage.getBoundingClientRect(); W = r.width; H = r.height;
-      if (!W || !H) return;
-      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var cell = W < 420 ? 5.4 : 6.2;
-      cols = Math.max(36, Math.floor(W / cell));
-      rows = Math.max(44, Math.floor(H / (cell * 1.32)));
-      cw = W / cols; ch = H / rows;
-      ready = sample();
+      var r = fig.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+      // reproduce object-fit:cover + object-position of the <img>
+      var A = W / H, B = img.naturalWidth / img.naturalHeight, pos = getComputedStyle(img).objectPosition.split(" ").map(parseFloat);
+      var sx = 1, sy = 1; if (A > B) sy = B / A; else sx = A / B;
+      gl.uniform2f(U("uScale"), sx, sy); gl.uniform2f(U("uOff"), (1 - sx) * (pos[0] / 100), (1 - sy) * ((isNaN(pos[1]) ? 50 : pos[1]) / 100));
+      gl.uniform2f(U("uRes"), cv.width, cv.height); gl.uniform1f(U("uCell"), CELL * dpr); gl.uniform1f(U("uN"), N);
     }
-    var frame = 0, raf = 0, running = false;
-    function render(full) {
-      if (!ready && !sample()) return;
-      var lt = document.documentElement.getAttribute("data-theme") === "light";
-      ctx.fillStyle = lt ? "#e7e4db" : "#0a0a0a"; ctx.fillRect(0, 0, W, H);
-      ctx.textBaseline = "top"; ctx.textAlign = "left";
-      ctx.font = "700 " + (ch * 1.05).toFixed(1) + "px " + MONO;
-      var iR = lt ? 20 : 236, iG = lt ? 17 : 233, iB = lt ? 13 : 227;
-      for (var y = 0; y < rows; y++) {
-        for (var x = 0; x < cols; x++) {
-          var v = lum((y * cols + x) * 4); if (lt) v = 1 - v;
-          v = Math.pow(v, 0.92); // gentle lift so shadowed face cells still read
-          var cx = x * cw, cy = y * ch, near = 0;
-          if (mouse.on) { var dx = cx - mouse.x, dy = cy - mouse.y, d = Math.sqrt(dx * dx + dy * dy); near = d < 160 ? 1 - d / 160 : 0; }
-          var shim = full ? 0 : 0.018 * Math.sin(x * 0.55 + y * 0.5 + frame * 0.05);
-          var L = Math.min(1, Math.max(0, v + shim * (1 - near)));
-          var idx = Math.round(L * (ramp.length - 1));
-          if (near > 0) idx = Math.min(ramp.length - 1, idx + Math.round(near * 2.2));
-          if (idx <= 0 && near <= 0) continue;
-          var a = 0.3 + 0.66 * L;
-          if (near > 0) {
-            a = Math.min(1, a + near * 0.5);
-            var rr = Math.round(iR + (255 - iR) * near), gg = Math.round(iG + (40 - iG) * near * 0.9), bb = Math.round(iB + (52 - iB) * near * 0.9);
-            ctx.fillStyle = "rgba(" + rr + "," + gg + "," + bb + "," + a.toFixed(3) + ")";
-          } else ctx.fillStyle = "rgba(" + iR + "," + iG + "," + iB + "," + a.toFixed(3) + ")";
-          ctx.fillText(ramp[idx], cx, cy);
-        }
-      }
+    var mx = 0, my = 0, r = 0, tr = 0, raf = 0;
+    function frame() {
+      r += (tr - r) * 0.14;
+      if (r < 0.5 && tr === 0) { r = 0; cv.classList.remove("is-on"); raf = 0; return; }
+      gl.uniform2f(U("uMouse"), mx * dpr, my * dpr); gl.uniform1f(U("uR"), r * dpr);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = requestAnimationFrame(frame);
     }
-    function loop() { if (!running) return; frame++; render(false); raf = requestAnimationFrame(loop); }
-    function start() { if (!running && ready) { running = true; loop(); } }
-    function stop() { running = false; cancelAnimationFrame(raf); }
-    stage.addEventListener("mousemove", function (e) { var r = stage.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; });
-    stage.addEventListener("mouseleave", function () { mouse.on = false; });
-    window.addEventListener("themechange", function () { if (!running) render(true); });
-    function boot() {
-      size();
-      if (reduce) { render(true); return; }
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (en) { en.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.05 }).observe(stage);
-      } else start();
-    }
-    if (src.complete && src.naturalWidth) boot(); else src.addEventListener("load", boot);
-    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (reduce || !running) render(true); }, 200); });
+    fig.addEventListener("pointermove", function (e) {
+      if (!ready) return;
+      var b = fig.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; tr = RAD;
+      cv.classList.add("is-on"); if (!raf) raf = requestAnimationFrame(frame);
+    });
+    fig.addEventListener("pointerleave", function () { tr = 0; });
+    if (img.complete) load(); else img.addEventListener("load", load);
+    addEventListener("resize", function () { if (ready) size(); });
   }
-
-
 
   /* ================= live quantization (float32 -> 2-bit) ================= */
   function initQuant() {

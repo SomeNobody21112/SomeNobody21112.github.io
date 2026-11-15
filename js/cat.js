@@ -17,7 +17,7 @@
 
   var world = document.getElementById("catWorld");
   var stage = document.getElementById("catStage");   // the floor / play area (roam bounds)
-  var box = document.querySelector(".field__title") || document.querySelector(".field__overlay"); // the "next one's loading" box he sleeps on
+  var box = document.querySelector(".catyard__nap") || document.querySelector(".catyard"); // the "next one's loading" box he sleeps on
   var cat = document.getElementById("cat");
   var bubble = document.getElementById("catBubble");
   var bar = document.getElementById("catBar");
