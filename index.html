@@ -11,6 +11,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://SomeNobody21112.github.io" />
 <meta property="og:image" content="https://SomeNobody21112.github.io/assets/hero.jpg" />
+<meta property="og:image:alt" content="Sri Ramaanuja Dasan speaking at a podium" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sri Ramaanuja Dasan — AI/ML Engineer" />
+<meta name="twitter:description" content="I build and ship AI systems end to end — document accessibility, blind signal decoding, model quantization." />
+<meta name="twitter:image" content="https://SomeNobody21112.github.io/assets/hero.jpg" />
+<link rel="canonical" href="https://somenobody21112.github.io/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23ece9e3'%3Es%3C/text%3E%3Ccircle cx='50' cy='50' r='5' fill='%23e5243a'/%3E%3C/svg%3E" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sri Ramaanuja Dasan","jobTitle":"AI/ML Engineer","url":"https://somenobody21112.github.io/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"St. Joseph's Institute of Technology"},"sameAs":["https://github.com/SomeNobody21112","https://linkedin.com/in/sri-ramaanuja-dasan"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +29,8 @@
 <script>(function(){var r=document.documentElement;r.classList.add('js');try{if(localStorage.getItem('theme')==='light')r.setAttribute('data-theme','light');}catch(e){}try{if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);}catch(e){}})();</script>
 </head>
 <body>
+
+<a class="skip" href="#top">Skip to content</a>
 
 <!-- film grain + vignette -->
 <div class="grain" aria-hidden="true"></div>
@@ -59,7 +69,7 @@
   </div>
 </header>
 
-<main id="top" class="reveal-root">
+<main id="top" class="reveal-root" tabindex="-1">
 
   <!-- ░░ HERO ░░ -->
   <section class="hero" id="hero">
@@ -163,7 +173,14 @@
     <div class="wrap about__grid">
       <div class="term" data-reveal>
         <div class="term__bar"><i></i><i></i><i></i><em>how_i_work.py</em></div>
-        <pre class="term__body"><code id="termCode" aria-label="A Python snippet describing how I work"></code><span class="term__cur" id="termCur">▋</span></pre>
+        <pre class="term__body"><code id="termCode"><span class="c">$ cat how_i_work.py
+</span><span class="k">def </span><span>ship</span><span>(idea):
+    </span><span>spec = </span><span>benchmark</span><span>(idea)      </span><span class="c"># measure, don't guess
+    </span><span class="k">while not </span><span>spec.passes():
+        </span><span>build(); test(); review()
+    </span><span class="k">return </span><span>reversible</span><span>(spec)     </span><span class="c"># keep it undoable
+</span><span class="c">
+# → </span><span class="s">RAWRS · Thadam · ICHNOVA · llama.cpp#30630</span></code><span class="term__cur" id="termCur" aria-hidden="true">▋</span></pre>
       </div>
       <div class="about__body" data-reveal>
         <p class="sec-head__idx">03 — About</p>
@@ -321,6 +338,16 @@
         <p class="os-card__body">Added 1-bit and 2-bit GGUF de/quantization to the Python library so tools can load models (e.g. Bonsai) that previously failed with <code>NotImplementedError</code>. Matched the C reference bit for bit — 66/66 checks across 27 quant types.</p>
         <span class="os-card__cta">Read the PR ↗</span>
       </a>
+      <ul class="os-list" data-reveal>
+        <li><a href="https://github.com/anthropics/claude-agent-sdk-python/pull/1398" target="_blank" rel="noopener" data-cursor>
+          <span class="os-list__repo">anthropics / claude-agent-sdk-python</span>
+          <span class="os-list__title">Fix project paths containing emoji and other non-BMP characters</span>
+          <span class="os-list__state">Open · #1398</span></a></li>
+        <li><a href="https://github.com/hashgraph-online/awesome-ai-plugins/pull/1141" target="_blank" rel="noopener" data-cursor>
+          <span class="os-list__repo">hashgraph-online / awesome-ai-plugins</span>
+          <span class="os-list__title">RAWRS listed as a standalone accessibility tool</span>
+          <span class="os-list__state">Merged · #1141</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -360,17 +387,17 @@
   <!-- ░░ STATS ░░ -->
   <section class="stats" id="stats">
     <div class="wrap stats__grid">
-      <div class="stat" data-reveal><span class="stat__num" data-count="3" data-suffix="h→15m">3h</span><span class="stat__label">Remediation time cut with RAWRS</span></div>
-      <div class="stat" data-reveal><span class="stat__num" data-count="1296" data-suffix="">0</span><span class="stat__label">Tests gating every RAWRS change</span></div>
-      <div class="stat" data-reveal><span class="stat__num" data-count="476781" data-suffix="">0</span><span class="stat__label">Lifecycle events analysed in Thadam</span></div>
-      <div class="stat" data-reveal><span class="stat__num" data-count="30" data-suffix="/30">0</span><span class="stat__label">Signals decoded, 0 false accepts</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="3" data-suffix="h→15m">3h→15m</span><span class="stat__label">Remediation time cut with RAWRS</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="1296" data-suffix="">1,296</span><span class="stat__label">Tests gating every RAWRS change</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="476781" data-suffix="">476,781</span><span class="stat__label">Lifecycle events analysed in Thadam</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="30" data-suffix="/30">30/30</span><span class="stat__label">Signals decoded, 0 false accepts</span></div>
     </div>
   </section>
 
   <!-- ░░ AMBIENT FIELD + Vladimir's world — he sleeps on the field box, then darts to his house ░░ -->
   <div class="cat-world" id="catWorld">
   <section class="field" id="field" aria-label="Interactive particle field">
-    <canvas class="field__canvas" id="fieldCanvas"></canvas>
+    <canvas class="field__canvas" id="fieldCanvas" aria-hidden="true"></canvas>
     <div class="field__overlay">
       <p class="field__eyebrow">— always cooking</p>
       <h2 class="field__title">The next one's <em>loading…</em></h2>

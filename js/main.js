@@ -193,26 +193,16 @@
   function initTerminalType() {
     var code = document.getElementById("termCode");
     if (!code) return;
-    // tokens: [text, class] — class c=comment, k=keyword, s=string, ""=plain
-    var toks = [
-      ["$ cat how_i_work.py\n", "c"],
-      ["def ", "k"], ["ship", ""], ["(idea):\n    ", ""],
-      ["spec = ", ""], ["benchmark", ""], ["(idea)      ", ""], ["# measure, don't guess\n    ", "c"],
-      ["while not ", "k"], ["spec.passes():\n        ", ""],
-      ["build(); test(); review()\n    ", ""],
-      ["return ", "k"], ["reversible", ""], ["(spec)     ", ""], ["# keep it undoable\n", "c"],
-      ["\n# → ", "c"], ["RAWRS · Thadam · ICHNOVA · llama.cpp#30630", "s"]
-    ];
-    if (reduce) {
-      toks.forEach(function (t) {
-        var s = document.createElement("span"); if (t[1]) s.className = t[1];
-        s.textContent = t[0]; code.appendChild(s);
-      });
-      return;
-    }
+    // The code is real text in the HTML (readable with no JS, by screen readers,
+    // and by link previews). The typewriter replays it from those spans.
+    var toks = Array.prototype.map.call(code.children, function (s) {
+      return [s.textContent, s.className];
+    });
+    if (reduce || !toks.length) return;
     var ti = 0, ci = 0, span = null;
     var run = { started: false };
     function step() {
+      if (ti === 0 && ci === 0) code.textContent = "";
       if (ti >= toks.length) return;
       var t = toks[ti];
       if (ci === 0) { span = document.createElement("span"); if (t[1]) span.className = t[1]; code.appendChild(span); }

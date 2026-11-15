@@ -14,11 +14,11 @@ const ok = (c, m) => { console.log((c ? "  ok  " : " FAIL ") + m); if (!c) fail+
 // 1) local references resolve
 const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)]
   .map(m => m[1])
-  .filter(u => !/^https?:|^#|^mailto:|^tel:/.test(u));
+  .filter(u => !/^https?:|^#|^mailto:|^tel:|^data:/.test(u));
 for (const r of refs) ok(existsSync(resolve(root, r)), `asset exists: ${r}`);
 
 // 2) required assets
-for (const a of ["assets/hero.jpg", "assets/portrait.jpg", "assets/portrait.txt"])
+for (const a of ["assets/hero.jpg", "assets/portrait.jpg", "robots.txt", "sitemap.xml"])
   ok(existsSync(resolve(root, a)), `required: ${a}`);
 
 // 3) no red hue survived the monochrome redesign
