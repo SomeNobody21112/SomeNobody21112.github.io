@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Thadam — case study · Sri Ramaanuja Dasan</title>
+<meta name="description" content="Thadam: audit intelligence for India's MPLAD scheme — 987 public works, 476,781 lifecycle events, ranked audit leads for inspectors." />
+<meta property="og:title" content="Thadam — case study" />
+<meta property="og:image" content="https://SomeNobody21112.github.io/assets/work-thadam.jpg" />
+<link rel="canonical" href="https://somenobody21112.github.io/work/thadam.html" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../css/styles.css" />
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+</head>
+<body class="case-page">
+<a class="skip" href="#case">Skip to content</a>
+<header class="case-nav"><a href="../#work">← All work</a><a href="https://github.com/SomeNobody21112/Thadam" target="_blank" rel="noopener">Repository ↗</a></header>
+
+<main id="case" class="case" tabindex="-1">
+  <p class="sec-head__idx">Case study 02 · Smart India Hackathon 2026 · PS SIH26102</p>
+  <h1 class="case__title">Thadam</h1>
+  <p class="case__lede">Audit intelligence for the MPLAD scheme. It reads the public record of every work and tells inspectors where to look first — leads, never fraud verdicts.</p>
+
+  <dl class="case__facts">
+    <div><dt>Role</dt><dd>Team lead, team of 6</dd></div>
+    <div><dt>Scale</dt><dd>987 works · 476,781 lifecycle events</dd></div>
+    <div><dt>Stack</dt><dd>Python, pandas, Sentence Transformers (MiniLM), scikit-learn, lifelines, FastAPI, React, Recharts, Agentforce</dd></div>
+  </dl>
+
+  <figure class="case__fig"><img src="../assets/work-thadam.jpg" alt="Thadam technical approach diagram" /></figure>
+
+  <section class="case__sec">
+    <h2>The problem</h2>
+    <p>Inspectors have limited time and travel budget, and far more public works than they can visit. The question is not "is this fraud?" but "which few works are most worth an inspector's day?"</p>
+  </section>
+
+  <section class="case__sec">
+    <h2>How it works</h2>
+    <ul>
+      <li>A web-scraped pipeline of 987 public works and 476,781 lifecycle events.</li>
+      <li>MiniLM sentence embeddings of each work's description, grouped into 50 learned project archetypes, so each work is compared with its real peers (kNN).</li>
+      <li>Cox survival models estimate completion risk.</li>
+      <li>The signals combine into one risk score, and leads are ranked by expected value under inspector-time and travel budgets.</li>
+    </ul>
+  </section>
+
+  <section class="case__sec">
+    <h2>Measuring without labels</h2>
+    <p>There is no labelled fraud data. So I injected synthetic anomalies into real records and measured how many the system caught: 69.2% overall, 96.1% of stalled works and 83.2% of inflated amounts.</p>
+    <p class="case__big">69.2%</p>
+    <p>Detection on injected anomalies. Outputs are leads for an inspector to check, never verdicts.</p>
+  </section>
+
+  <section class="case__sec">
+    <h2>Leading the team</h2>
+    <p>I split the work by each member's strengths — UI/UX and presentation, frontend, backend and ML — planned the architecture before anyone coded, and ran every change through GitHub with logged reviews. I built the data pipeline, the backend and the Agentforce integration myself. About 160 tests, role-based access (JWT) and a tamper-evident audit log.</p>
+  </section>
+
+  <nav class="case__next" aria-label="More case studies"><a href="ichnova.html"><span>Next</span>ICHNOVA →</a></nav>
+</main>
+</body>
+</html>

@@ -118,30 +118,30 @@
       <div class="work__viewport" id="workViewport">
         <ul class="work__track" id="workTrack">
           <li class="work-card">
-            <a href="https://github.com/winvinayainfosystemsindia/RAWRS---V1" target="_blank" rel="noopener" data-cursor="view">
+            <a href="work/rawrs.html" data-cursor="view">
               <span class="work-card__media"><img src="assets/work-rawrs.jpg" alt="RAWRS validation workstation" loading="lazy" /></span>
               <span class="work-card__row"><span class="work-card__no">01</span><span class="work-card__stack">Qwen2.5-VL · FastAPI · React</span></span>
               <span class="work-card__name">RAWRS</span>
               <span class="work-card__desc">Vision-language document accessibility — used daily at WinVinaya. PDFs → accessible DOCX, ~3h to 10–20 min.</span>
-              <span class="work-card__view">View repo <i>↗</i></span>
+              <span class="work-card__view">Case study <i>→</i></span>
             </a>
           </li>
           <li class="work-card">
-            <a href="https://github.com/SomeNobody21112/Thadam" target="_blank" rel="noopener" data-cursor="view">
+            <a href="work/thadam.html" data-cursor="view">
               <span class="work-card__media"><img src="assets/work-thadam.jpg" alt="Thadam technical approach diagram" loading="lazy" /></span>
               <span class="work-card__row"><span class="work-card__no">02</span><span class="work-card__stack">Sentence Transformers · lifelines</span></span>
               <span class="work-card__name">Thadam</span>
               <span class="work-card__desc">Audit intelligence over 476,781 lifecycle events. Led a team of 6. Risk scores for inspectors, never verdicts.</span>
-              <span class="work-card__view">View repo <i>↗</i></span>
+              <span class="work-card__view">Case study <i>→</i></span>
             </a>
           </li>
           <li class="work-card">
-            <a href="https://github.com/SomeNobody21112/ICHNOVA" target="_blank" rel="noopener" data-cursor="view">
+            <a href="work/ichnova.html" data-cursor="view">
               <span class="work-card__media work-card__media--mark"><img src="assets/work-ichnova.png" alt="ICHNOVA emblem" loading="lazy" /></span>
               <span class="work-card__row"><span class="work-card__no">03</span><span class="work-card__stack">NumPy · SciPy · Viterbi</span></span>
               <span class="work-card__name">ICHNOVA</span>
               <span class="work-card__desc">Blind radio-signal decoder, built from first principles. 30/30 held-out, zero false accepts. Verified on real signals.</span>
-              <span class="work-card__view">View repo <i>↗</i></span>
+              <span class="work-card__view">Case study <i>→</i></span>
             </a>
           </li>
         </ul>
@@ -443,6 +443,7 @@
 
   <!-- ░░ CONTACT ░░ -->
   <section class="contact" id="contact">
+    <canvas class="contact__animals" id="animalsCv" aria-hidden="true"></canvas>
     <div class="wrap">
       <p class="sec-head__idx">05 — Contact</p>
       <h2 class="contact__big">
@@ -460,6 +461,7 @@
         <span class="contact__sep">·</span>
         <a href="tel:+917305289070">+91 73052 89070</a>
       </p>
+      <button class="contact__critter" id="critterBtn" type="button" hidden>Visitors: koi ↻</button>
     </div>
     <footer class="foot">
       <span class="foot__c">© <span id="year">2026</span> — Sri Ramaanuja Dasan</span>
@@ -475,5 +477,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script defer src="js/main.js"></script>
 <script src="js/cat.js" defer></script>
+<script defer src="js/vendor/ascii-animals.js"></script>
+<script defer src="js/animals.js"></script>
 </body>
 </html>

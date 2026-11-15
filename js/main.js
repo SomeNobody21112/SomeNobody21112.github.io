@@ -8,11 +8,24 @@
   function light() { return root.getAttribute("data-theme") === "light"; }
   function sync() { if (btn) { btn.setAttribute("aria-pressed", light() ? "true" : "false"); btn.setAttribute("aria-label", light() ? "Switch to dark theme" : "Switch to light theme"); } }
   sync();
-  if (btn) btn.addEventListener("click", function () {
+  function flip() {
     if (light()) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "light");
     try { localStorage.setItem("theme", light() ? "light" : "dark"); } catch (e) {}
     sync();
     window.dispatchEvent(new Event("themechange"));
+  }
+  /* Ink-bleed switch, after codemure-official/ink-bleed-theme-changer (MIT).
+     The browser snapshots the old page; the new theme spreads over it through
+     an ink-blot mask from the click point (css: ::view-transition-new). */
+  if (btn) btn.addEventListener("click", function (e) {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+    var r = btn.getBoundingClientRect();
+    var x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--ink-x", x + "px");
+    root.style.setProperty("--ink-y", y + "px");
+    root.style.setProperty("--ink-d", Math.ceil(far * 3.4) + "px"); // blot's inner edge sits at ~30% of its box
+    document.startViewTransition(flip);
   });
 })();
 
