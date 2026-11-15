@@ -35,7 +35,6 @@
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  var scrollVel = 0;
   var MONO = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
   var G = window.gsap;
   var ST = window.ScrollTrigger;
@@ -83,7 +82,6 @@
     lenis = new window.Lenis({ duration: 1.1, smoothWheel: true,
       easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
     if (ST) lenis.on("scroll", ST.update);
-    lenis.on("scroll", function (e) { scrollVel = e.velocity || 0; });
     G.ticker.add(function (time) { lenis.raf(time * 1000); });
     G.ticker.lagSmoothing(0);
     // anchor links through Lenis
@@ -258,7 +256,8 @@
           '  <span class="cmd">goto</span> &lt;x&gt;   jump to work · about · path · oss · cat · contact',
           '  <span class="cmd">theme</span>      switch light / dark',
           '  <span class="cmd">neofetch</span>   system info',
-          '  <span class="cmd">clear</span>      clear the screen'].join("\n");
+          '  <span class="cmd">clear</span>      clear the screen',
+          '<span class="mut">  …and a few it won’t tell you about.</span>'].join("\n");
       },
       whoami: function () { return "sri ramaanuja dasan — 2nd-yr CSE, Chennai. builds &amp; ships AI end to end."; },
       about: function () { return "I build AI that reaches real users — a tool used daily at WinVinaya, a hackathon-grade audit engine, a signal decoder from first principles. I measure against benchmarks and keep systems reviewable and reversible. Long game: found my own company."; },
@@ -297,10 +296,25 @@
       theme: function () { var b = document.getElementById("themeBtn"); if (b) b.click(); return "theme switched."; },
       echo: function (a) { return esc(a || ""); },
       date: function () { return esc(new Date().toString()); },
-      sudo: function () { return "nice try. this incident will be reported. 🙂"; },
+      sudo: function (a) {
+        if (/^hire\s+sri/i.test(a || "")) {
+          secret(); setTimeout(function () { location.href = "mailto:sriramaanujadasan2007@gmail.com?subject=Let%27s%20talk"; }, 1600);
+          return "[sudo] password for recruiter: ********\nchecking sudoers … recruiter is in the sudoers file.\naccess granted. opening mail …";
+        }
+        return "nice try. this incident will be reported. (try: sudo hire sri)";
+      },
+      rm: function (a) { if (/-\w*r\w*f|-\w*f\w*r/.test(a || "")) { secret(); return "Vladimir is sitting on the keyboard. nothing was deleted."; } return "rm: refusing. this site is append-only."; },
+      coffee: function () { secret(); return "418 I'm a teapot.\n(Chennai runs on filter coffee. come by.)"; },
+      cat: function (a) { if (/vlad|pawtin/i.test(a || "")) { secret(); return "meow. he's in his yard, mid-page. try <span class=\"cmd\">goto cat</span>"; } return "cat: " + esc(a || "") + ": no such file. (try: cat vladimir)"; },
+      vim: function () { secret(); return "you are now in vim. there is no escape.\n(kidding. Esc closes this.)"; },
+      quantize: function () {
+        var dlg = document.getElementById("cmdk"); if (dlg && dlg.open) dlg.close();
+        if (window.fun) { secret(); window.fun.quantize(); } return "quantizing page → Q2_0 …";
+      },
       history: function () { return hist.length ? hist.map(function (h, i) { return "  " + (i + 1) + "  " + esc(h); }).join("\n") : "(empty)"; },
       clear: function () { screen.innerHTML = ""; return null; }
     };
+    function secret() { if (window.fun) window.fun.found("secret"); }
     commands.projects = commands.ls;
     commands.man = commands.help;
 

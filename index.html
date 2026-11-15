@@ -335,7 +335,8 @@
         <div class="quant__stage" id="quantStage">
           <canvas class="quant__cv" id="quantCv" role="img" aria-label="Weights quantizing from float32 to 2-bit"></canvas>
         </div>
-        <figcaption class="quant__hint">The merged PR, running: a plane of float32 weights folding block by block onto four 2-bit levels { 00 01 10 11 }, one scale per block. About sixteen times lighter.</figcaption>
+        <figcaption class="quant__hint">The merged PR, running: a plane of float32 weights folding block by block onto four 2-bit levels { 00 01 10 11 }, one scale per block. About sixteen times lighter.
+          <button class="cat-btn q2-btn" id="q2Btn" type="button">Quantize this page to 2 bits</button></figcaption>
       </figure>
       <ul class="os-list" data-reveal>
         <li><a href="https://github.com/anthropics/claude-agent-sdk-python/pull/1398" target="_blank" rel="noopener" data-cursor>
@@ -387,6 +388,7 @@
     <footer class="foot">
       <span class="foot__c">© <span id="year">2026</span> — Sri Ramaanuja Dasan</span>
       <span class="foot__m">Chennai · India</span>
+      <button class="foot__found" id="found" type="button" title="What have you found? Click for a hint">0 / 8 found</button>
       <span class="foot__r">Designed in the dark</span>
     </footer>
   </section>
@@ -410,6 +412,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script defer src="js/main.js?v=20261115"></script>
 <script src="js/cat.js?v=20261115" defer></script>
+<script defer src="js/fun.js?v=20261115"></script>
 <script defer src="js/vendor/ascii-animals.js"></script>
 <script defer src="js/animals.js?v=20261115"></script>
 </body>
