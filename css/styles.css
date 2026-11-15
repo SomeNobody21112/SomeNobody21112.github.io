@@ -595,22 +595,13 @@ html{ scrollbar-width:thin; scrollbar-color:var(--faint) transparent; }
 .about__h,.catyard__nap{ font-family:var(--serif); font-weight:300; font-size:var(--fs-sub); line-height:1.1; letter-spacing:-.02em; text-wrap:balance; }
 .about__p,.xp__p,.os-card__body{ font-size:var(--fs-body); line-height:1.65; max-width:66ch; }
 
-/* rhythm: every section shares one vertical space and one 12-column grid
-   (label in columns 1-3, content from column 4) */
+/* rhythm: one vertical space for every section; content starts at the left edge */
 .about,.caps,.xp,.os,.catyard{ padding-block:var(--sec); }
 .contact{ padding-top:var(--sec); }
-.sec-head,.work__head{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; align-items:baseline; margin-bottom:var(--s5); }
-.sec-head__idx{ grid-column:1/4; margin:0; }
-.sec-head__title{ grid-column:4/13; margin:0; }
-.work__head .sec-head__title{ grid-column:4/11; font-size:var(--fs-title); }
-.work__nav{ grid-column:11/13; justify-self:end; }
-@media (min-width:861px){
-  .caps__grid,.xp__line,.os-card,.quant,.os-list,.os-list__label,.gh-line,.xp__resume{ margin-left:calc(25% + 6px); }
-}
-@media (max-width:860px){
-  .sec-head__idx,.sec-head__title,.work__head .sec-head__title,.work__nav{ grid-column:1/-1; justify-self:start; }
-  .sec-head__idx,.work__head .sec-head__idx{ margin-bottom:var(--s2); }
-}
+.sec-head{ margin-bottom:var(--s5); }
+.sec-head__idx{ margin:0 0 var(--s3); }
+.sec-head__title{ margin:0; }
+.work__head .sec-head__title{ font-size:var(--fs-title); }
 
 /* hero: name, what I do, one line of proof, the photo; works as a still */
 .hero__thesis{ font-size:var(--fs-body); color:var(--dim); max-width:44ch; }
@@ -675,3 +666,17 @@ html{ scrollbar-width:thin; scrollbar-color:var(--faint) transparent; }
 .about .stats__grid{ margin-top:var(--s5); }
 .quant__stage{ max-height:none; }
 .quant + .os-list{ margin-top:var(--s5); }
+
+/* command palette sits in the top layer, above the custom ring: use the real (instant) pointer there */
+.has-cursor .cmdk, .has-cursor .cmdk *{ cursor:auto !important; }
+.has-cursor .cmdk input{ cursor:text !important; }
+
+/* ASCII portrait, back in About above how_i_work.py */
+.about__grid{ align-items:start; }
+.about__side{ display:flex; flex-direction:column; gap:var(--s3); min-width:0; }
+.ascii{ margin:0; }
+.ascii__stage{ position:relative; width:100%; aspect-ratio:4/5; max-height:560px; background:var(--bg-deep); border:1px solid var(--line); overflow:hidden; }
+.ascii__canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.ascii__legend{ margin-top:var(--s2); font:12px/1.6 var(--mono); letter-spacing:.04em; color:var(--muted); }
+.ascii__legend span{ color:var(--dim); white-space:pre; }
+.about__side .term__body{ min-height:0; }

@@ -67,7 +67,7 @@
     initShell();
     initTerminalType();
     initWork();
-    initLens();
+    initLens(); initAscii();
     initQuant();
     initGithub();
     return;
@@ -179,7 +179,7 @@
   }
   initCursor();
   initWork();
-  initLens();
+  initLens(); initAscii();
   initQuant();
   initGithub();
 
@@ -369,6 +369,86 @@
       scrollTrigger: { trigger: sec, start: "top top",
         end: function () { return "+=" + (amount() * 1.7 + 1); },
         pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } });
+  }
+
+  /* ================= interactive ASCII portrait ================= */
+  function initAscii() {
+    var cv = document.getElementById("asciiCanvas"),
+        stage = document.getElementById("asciiStage"),
+        src = document.getElementById("asciiSrc");
+    if (!cv || !cv.getContext || !stage || !src) return;
+    var ctx = cv.getContext("2d");
+    var ramp = " .:-=+*#%@";
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cols = 0, rows = 0, cw = 0, ch = 0, data = null, W = 0, H = 0, ready = false;
+    var mouse = { x: -1e4, y: -1e4, on: false };
+
+    function lum(i) { return (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114) / 255; }
+    function sample() {
+      if (!src.naturalWidth) return false;
+      var oc = document.createElement("canvas"); oc.width = cols; oc.height = rows;
+      var o = oc.getContext("2d");
+      var ir = src.naturalWidth / src.naturalHeight, gr = cols / rows, sw, sh, sx, sy;
+      if (ir > gr) { sh = src.naturalHeight; sw = sh * gr; sx = (src.naturalWidth - sw) / 2; sy = 0; }
+      else { sw = src.naturalWidth; sh = sw / gr; sx = 0; sy = (src.naturalHeight - sh) / 2; }
+      o.drawImage(src, sx, sy, sw, sh, 0, 0, cols, rows);
+      data = o.getImageData(0, 0, cols, rows).data; return true;
+    }
+    function size() {
+      var r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+      if (!W || !H) return;
+      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cell = W < 420 ? 5.4 : 6.2;
+      cols = Math.max(36, Math.floor(W / cell));
+      rows = Math.max(44, Math.floor(H / (cell * 1.32)));
+      cw = W / cols; ch = H / rows;
+      ready = sample();
+    }
+    var frame = 0, raf = 0, running = false;
+    function render(full) {
+      if (!ready && !sample()) return;
+      var lt = document.documentElement.getAttribute("data-theme") === "light";
+      ctx.fillStyle = lt ? "#e7e4db" : "#0a0a0a"; ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = "top"; ctx.textAlign = "left";
+      ctx.font = "700 " + (ch * 1.05).toFixed(1) + "px " + MONO;
+      var iR = lt ? 20 : 236, iG = lt ? 17 : 233, iB = lt ? 13 : 227;
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var v = lum((y * cols + x) * 4); if (lt) v = 1 - v;
+          v = Math.pow(v, 0.92); // gentle lift so shadowed face cells still read
+          var cx = x * cw, cy = y * ch, near = 0;
+          if (mouse.on) { var dx = cx - mouse.x, dy = cy - mouse.y, d = Math.sqrt(dx * dx + dy * dy); near = d < 160 ? 1 - d / 160 : 0; }
+          var shim = full ? 0 : 0.018 * Math.sin(x * 0.55 + y * 0.5 + frame * 0.05);
+          var L = Math.min(1, Math.max(0, v + shim * (1 - near)));
+          var idx = Math.round(L * (ramp.length - 1));
+          if (near > 0) idx = Math.min(ramp.length - 1, idx + Math.round(near * 2.2));
+          if (idx <= 0 && near <= 0) continue;
+          var a = 0.3 + 0.66 * L;
+          if (near > 0) {
+            a = Math.min(1, a + near * 0.5);
+            var rr = Math.round(iR + (255 - iR) * near), gg = Math.round(iG + (40 - iG) * near * 0.9), bb = Math.round(iB + (52 - iB) * near * 0.9);
+            ctx.fillStyle = "rgba(" + rr + "," + gg + "," + bb + "," + a.toFixed(3) + ")";
+          } else ctx.fillStyle = "rgba(" + iR + "," + iG + "," + iB + "," + a.toFixed(3) + ")";
+          ctx.fillText(ramp[idx], cx, cy);
+        }
+      }
+    }
+    function loop() { if (!running) return; frame++; render(false); raf = requestAnimationFrame(loop); }
+    function start() { if (!running && ready) { running = true; loop(); } }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    stage.addEventListener("mousemove", function (e) { var r = stage.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; });
+    stage.addEventListener("mouseleave", function () { mouse.on = false; });
+    window.addEventListener("themechange", function () { if (!running) render(true); });
+    function boot() {
+      size();
+      if (reduce) { render(true); return; }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { en.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.05 }).observe(stage);
+      } else start();
+    }
+    if (src.complete && src.naturalWidth) boot(); else src.addEventListener("load", boot);
+    var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (reduce || !running) render(true); }, 200); });
   }
 
   /* ================= hero ASCII lens =================

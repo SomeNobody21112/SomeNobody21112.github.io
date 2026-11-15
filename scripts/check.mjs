@@ -15,7 +15,7 @@ const ok = (c, m) => { console.log((c ? "  ok  " : " FAIL ") + m); if (!c) fail+
 const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)]
   .map(m => m[1])
   .filter(u => !/^https?:|^#|^mailto:|^tel:|^data:/.test(u));
-for (const r of refs) ok(existsSync(resolve(root, r)), `asset exists: ${r}`);
+for (const r of refs) ok(existsSync(resolve(root, r.split("?")[0])), `asset exists: ${r}`); // ignore ?v= cache tags
 
 // 2) required assets
 for (const a of ["assets/hero.jpg", "assets/portrait.jpg", "robots.txt", "sitemap.xml"])

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/styles.css?v=20261115" />
 <script>(function(){var r=document.documentElement;r.classList.add('js');try{if(localStorage.getItem('theme')==='light')r.setAttribute('data-theme','light');}catch(e){}try{if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);}catch(e){}})();</script>
 </head>
 <body>
@@ -151,6 +151,14 @@
   <!-- ░░ ABOUT ░░ -->
   <section class="about" id="about">
     <div class="wrap about__grid">
+      <div class="about__side">
+      <figure class="ascii" data-reveal>
+        <div class="ascii__stage" id="asciiStage">
+          <canvas class="ascii__canvas" id="asciiCanvas" role="img" aria-label="ASCII rendering of Sri Ramaanuja Dasan"></canvas>
+        </div>
+        <figcaption class="ascii__legend"><span> .:-=+*#%@</span> → brightness. Move across it; it sharpens where you look.</figcaption>
+        <img id="asciiSrc" src="assets/face.jpg" alt="" hidden />
+      </figure>
       <div class="term" data-reveal>
         <div class="term__bar"><i></i><i></i><i></i><em>how_i_work.py</em></div>
         <pre class="term__body"><code id="termCode"><span class="c">$ cat how_i_work.py
@@ -161,6 +169,7 @@
     </span><span class="k">return </span><span>reversible</span><span>(spec)     </span><span class="c"># keep it undoable
 </span><span class="c">
 # → </span><span class="s">RAWRS · Thadam · ICHNOVA · llama.cpp#30630</span></code><span class="term__cur" id="termCur" aria-hidden="true">▋</span></pre>
+      </div>
       </div>
       <div class="about__body" data-reveal>
         <p class="sec-head__idx">03 — About</p>
@@ -222,6 +231,44 @@
     </div>
   </section>
 
+
+  <!-- ░░ Vladimir's world — he naps on his heading, then darts to his house ░░ -->
+  <div class="cat-world" id="catWorld">
+  <!-- ░░ VLADIMIR — pet cat play area ░░ -->
+  <section class="catyard" id="catyard" aria-label="Vladimir the cat — play area">
+    <div class="wrap">
+      <p class="sec-head__idx">— intermission, comrade</p>
+      <h2 class="catyard__nap">Meet Vladimir.</h2>
+      <p class="catyard__sub">Vladimir “Longcat” Pawtin — a communist black cat, allegedly both alive and dead. Pet him, feed him, point the laser, or ask him anything about me.</p>
+
+      <div class="cat-floor" id="catStage">
+        <!-- pixel cat tree — scratching posts, condo pod, perch, hammock, swinging ball; drawn in js/cat.js -->
+        <canvas class="cat-tower" id="catTowerCv" width="184" height="312" aria-hidden="true"></canvas>
+        <div class="cat-floor__affection"><span>Affection</span><div class="cat-floor__bar"><i id="catBar"></i></div></div>
+      </div>
+
+      <div class="cat-controls">
+        <button type="button" class="cat-btn" id="catTreat">Give a treat</button>
+        <button type="button" class="cat-btn" id="catPlay" aria-pressed="false">Laser pointer</button>
+        <button type="button" class="cat-btn" id="catPet">Pet him</button>
+        <form class="cat-ask" id="catForm">
+          <input class="cat-ask__in" id="catAsk" type="text" autocomplete="off" placeholder="Ask Vladimir about me, communism, or the moon landing…" aria-label="Ask Vladimir" />
+          <button type="submit" class="cat-btn cat-btn--send">Ask</button>
+        </form>
+      </div>
+      <div class="cat-log" id="catLog" aria-live="polite" data-lenis-prevent></div>
+    </div>
+  </section>
+
+    <!-- Vladimir himself — absolutely placed in cat-world so he can nap on the field box, then dart home -->
+    <div class="cat is-sleeping" id="cat">
+      <div class="cat__bubble" id="catBubble" role="status" aria-live="polite"></div>
+      <div class="cat__art">
+        <canvas class="cat-canvas" id="catCanvas" width="200" height="170" aria-hidden="true"></canvas>
+      </div>
+      <div class="cat__shadow"></div>
+    </div>
+  </div><!-- /cat-world -->
 
   <!-- ░░ EXPERIENCE (timeline) ░░ -->
   <section class="xp" id="experience">
@@ -315,44 +362,6 @@
     </div>
   </section>
 
-  <!-- ░░ Vladimir's world — he naps on his heading, then darts to his house ░░ -->
-  <div class="cat-world" id="catWorld">
-  <!-- ░░ VLADIMIR — pet cat play area ░░ -->
-  <section class="catyard" id="catyard" aria-label="Vladimir the cat — play area">
-    <div class="wrap">
-      <p class="sec-head__idx">— you reached the end, comrade</p>
-      <h2 class="catyard__nap">Meet Vladimir.</h2>
-      <p class="catyard__sub">Vladimir “Longcat” Pawtin — a communist black cat, allegedly both alive and dead. Pet him, feed him, point the laser, or ask him anything about me.</p>
-
-      <div class="cat-floor" id="catStage">
-        <!-- pixel cat tree — scratching posts, condo pod, perch, hammock, swinging ball; drawn in js/cat.js -->
-        <canvas class="cat-tower" id="catTowerCv" width="184" height="312" aria-hidden="true"></canvas>
-        <div class="cat-floor__affection"><span>Affection</span><div class="cat-floor__bar"><i id="catBar"></i></div></div>
-      </div>
-
-      <div class="cat-controls">
-        <button type="button" class="cat-btn" id="catTreat">Give a treat</button>
-        <button type="button" class="cat-btn" id="catPlay" aria-pressed="false">Laser pointer</button>
-        <button type="button" class="cat-btn" id="catPet">Pet him</button>
-        <form class="cat-ask" id="catForm">
-          <input class="cat-ask__in" id="catAsk" type="text" autocomplete="off" placeholder="Ask Vladimir about me, communism, or the moon landing…" aria-label="Ask Vladimir" />
-          <button type="submit" class="cat-btn cat-btn--send">Ask</button>
-        </form>
-      </div>
-      <div class="cat-log" id="catLog" aria-live="polite" data-lenis-prevent></div>
-    </div>
-  </section>
-
-    <!-- Vladimir himself — absolutely placed in cat-world so he can nap on the field box, then dart home -->
-    <div class="cat is-sleeping" id="cat">
-      <div class="cat__bubble" id="catBubble" role="status" aria-live="polite"></div>
-      <div class="cat__art">
-        <canvas class="cat-canvas" id="catCanvas" width="200" height="170" aria-hidden="true"></canvas>
-      </div>
-      <div class="cat__shadow"></div>
-    </div>
-  </div><!-- /cat-world -->
-
   <!-- ░░ CONTACT ░░ -->
   <section class="contact" id="contact">
     <canvas class="contact__animals" id="animalsCv" aria-hidden="true"></canvas>
@@ -399,9 +408,9 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script defer src="js/main.js"></script>
-<script src="js/cat.js" defer></script>
+<script defer src="js/main.js?v=20261115"></script>
+<script src="js/cat.js?v=20261115" defer></script>
 <script defer src="js/vendor/ascii-animals.js"></script>
-<script defer src="js/animals.js"></script>
+<script defer src="js/animals.js?v=20261115"></script>
 </body>
 </html>
