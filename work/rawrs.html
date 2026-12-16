@@ -19,11 +19,11 @@
 <main id="case" class="case" tabindex="-1">
   <p class="sec-head__idx">Case study 01 · WinVinaya InfoSystems · 2026</p>
   <h1 class="case__title">RAWRS</h1>
-  <p class="case__lede">A vision-language document accessibility platform. Remediators at WinVinaya use it almost every day to turn PDFs into accessible DOCX for blind and low-vision readers.</p>
+  <p class="case__lede">During my WinVinaya internship, I built a vision-language platform to help remediators turn PDFs into accessible DOCX for blind and low-vision readers.</p>
 
   <dl class="case__facts">
     <div><dt>Role</dt><dd>Sole developer</dd></div>
-    <div><dt>Result</dt><dd>~3 hours → 10–20 minutes per document</dd></div>
+    <div><dt>Result</dt><dd>~3 hours → 10–20 minutes for one academic document</dd></div>
     <div><dt>Stack</dt><dd>Python, FastAPI, Pydantic, React, TypeScript, Qwen2.5-VL, Docling, PyMuPDF, Surya OCR, python-docx, pytest</dd></div>
   </dl>
 
@@ -38,7 +38,7 @@
     <h2>What I built</h2>
     <ul>
       <li>Alt-text generation with Qwen2.5-VL, table detection and remediation, page numbering, and a DOCX preview.</li>
-      <li>One internal document model from which WCAG-compliant Markdown and DOCX are both generated, so every reviewer decision is traceable and can be undone.</li>
+      <li>One internal model that projects to Markdown and DOCX, with review decisions recorded so they can be traced and reversed.</li>
       <li>An accessibility scorer that reports blocking failures and whether a document is ready to export.</li>
     </ul>
   </section>
@@ -47,7 +47,7 @@
     <h2>Decisions that mattered</h2>
     <ul>
       <li><b>Tests before opinions.</b> A 1,296-test suite and a 10-document benchmark that every architectural change must pass. It rejected several plausible changes, including a list detector that produced only false positives.</li>
-      <li><b>Fewer, real review actions.</b> Reviewers saw ~550 validation flags per run. I found ~385 duplicate checks and merged them without deleting any evidence, leaving ~165 real actions — about 70% less work.</li>
+      <li><b>Fewer, real review actions.</b> In one measured queue, about 385 of 550 flags duplicated another finding. Consolidating them left about 165 distinct review actions and retained the supporting evidence.</li>
       <li><b>One source of truth.</b> The team believed there were two "is this document ready?" checks. There were three. I merged them into one, so no fourth was ever built.</li>
       <li><b>Fix by cause.</b> Remaining failures are tracked by cause on the benchmark (for example, a missing H1 on 6 of 10 documents) to decide what to fix next, while judgement-heavy decisions stay with a human.</li>
     </ul>
@@ -56,12 +56,12 @@
   <section class="case__sec">
     <h2>Result</h2>
     <p class="case__big">~3h → 10–20 min</p>
-    <p>Per document, depending on page count and laptop hardware. Used almost daily.</p>
+    <p>Observed for one academic document in the remediation workflow. Timing varies by page count and hardware.</p>
   </section>
 
   <section class="case__sec">
-    <h2>Next</h2>
-    <p>An automated pipeline — classify, interpret, fix, verify, review, export — in which every automated change stays reviewable and can be undone.</p>
+    <h2>What validation missed</h2>
+    <p>One 13-page scan passed automated PDF/UA-1 verification even though OCR failed on every page. A later project branch added evaluations for missing text, reading order, table semantics, equations and figure claims wherever reference evidence is available.</p>
   </section>
 
   <nav class="case__next" aria-label="More case studies"><a href="thadam.html"><span>Next</span>Thadam →</a></nav>

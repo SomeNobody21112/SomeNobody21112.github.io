@@ -229,7 +229,7 @@
     function prompt(cmd) { out('<span class="mut">visitor@srd:~$</span> <span class="cmd">' + esc(cmd) + "</span>"); }
 
     var projects = {
-      rawrs: ["RAWRS", "vision-language document accessibility · daily at WinVinaya", "work/rawrs.html"],
+      rawrs: ["RAWRS", "document AI and reviewer tools · WinVinaya internship", "work/rawrs.html"],
       thadam: ["Thadam", "audit intelligence over 476,781 lifecycle events", "work/thadam.html"],
       ichnova: ["ICHNOVA", "blind radio-signal decoder, 30/30 held-out", "work/ichnova.html"],
       llama: ["llama.cpp #30630", "merged NumPy Q1_0/Q2_0 GGUF quantization", "https://github.com/ggml-org/llama.cpp/pull/30630"]
@@ -260,7 +260,7 @@
           '<span class="mut">  …and a few it won’t tell you about.</span>'].join("\n");
       },
       whoami: function () { return "sri ramaanuja dasan — 2nd-yr CSE, Chennai. builds &amp; ships AI end to end."; },
-      about: function () { return "I build AI that reaches real users — a tool used daily at WinVinaya, a hackathon-grade audit engine, a signal decoder from first principles. I measure against benchmarks and keep systems reviewable and reversible. Long game: found my own company."; },
+      about: function () { return "I build AI software around real workflows, from customer delivery to evaluation and open-source systems work. I measure against benchmarks and keep systems reviewable and reversible. Long game: found my own company."; },
       ls: function () { return Object.keys(projects).map(function (k) { var p = projects[k]; return '<span class="cmd">' + pad(k, 10) + '</span><span class="mut">' + esc(p[1]) + "</span>"; }).join("\n"); },
       open: function (a) {
         if (!a) return "usage: open &lt;rawrs|thadam|ichnova|llama&gt;";

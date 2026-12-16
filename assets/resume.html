@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sri Ramaanuja Dasan — Résumé</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body { max-width: 184mm; margin: 16px auto; padding: 0 14px; color: #182129; font: 10.5pt/1.25 Arial, sans-serif; }
+    h1 { margin: 0; font-size: 23pt; line-height: 1.07; color: #142637; }
+    .target { margin-top: 3px; font-size: 11pt; font-weight: 700; }
+    .contact, .context { color: #344758; }
+    .contact { margin: 4px 0 7px; font-size: 9.5pt; }
+    a { color: #174f73; text-underline-offset: 2px; }
+    h2 { margin: 8px 0 4px; padding-bottom: 1px; border-bottom: 1px solid #8b9aa6; color: #142637; font-size: 11pt; }
+    h3 { margin: 5px 0 2px; color: #142637; font-size: 10.5pt; }
+    p { margin: 0 0 3px; }
+    ul { margin: 1px 0 5px; padding-left: 16px; }
+    li { margin-bottom: 2px; }
+    .entry { break-inside: avoid; }
+    .skills p { margin: 0 0 2px; }
+    @media print { body { max-width: none; margin: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sri Ramaanuja Dasan</h1>
+    <p class="target">Forward Deployed Engineering · Applied AI &amp; ML Systems</p>
+    <p class="contact">Chennai, India · <a href="https://somenobody21112.github.io/">somenobody21112.github.io</a> · <a href="https://github.com/SomeNobody21112">github.com/SomeNobody21112</a> · <a href="https://www.linkedin.com/in/sri-ramaanuja-dasan/">LinkedIn</a></p>
+    <p>B.E. Computer Science and Engineering student seeking internships. Built software around customer workflows, shipped a document AI tool used by remediators, and contributed upstream to llama.cpp.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <h3>WinVinaya InfoSystems · Software Engineer Intern, AI Document Intelligence &amp; Accessibility</h3>
+        <p class="context">Bangalore, India · 2026 internship</p>
+        <ul>
+          <li>Built <a href="https://github.com/winvinayainfosystemsindia/RAWRS---V1">RAWRS</a> as sole developer with Python, FastAPI, OCR, and Qwen2.5-VL. Remediation for one academic document went from about 3 hours manually to 10–20 minutes with RAWRS.</li>
+          <li>Consolidated about 550 validation flags into 165 distinct actions in one review queue while preserving supporting evidence. Built a regression suite and 10-document benchmark for the project.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Teekay Non Woven · Freelance Software Developer</h3>
+        <p class="context">Sivakasi, India · 2026</p>
+        <ul>
+          <li>Shipped a <a href="https://www.teekaynonwoven.com/catalogue/">45-item catalogue</a> and a self-serve admin for product and price updates. Planned domain cutover around business email continuity and built search, filters, and quote flows.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Open Source</h2>
+      <div class="entry">
+        <h3>llama.cpp · <a href="https://github.com/ggml-org/llama.cpp/pull/30630">Merged PR #30630</a> · October 2026</h3>
+        <p>Implemented NumPy quantization and dequantization for Q1_0 and Q2_0 GGUF formats in gguf-py. Matched the C reference bit for bit in 66 checks across 27 quantization types.</p>
+      </div>
+      <div class="entry">
+        <h3>Additional contributions</h3>
+        <p>Implemented sparse and ColBERT retrieval heads for BGE-M3 on a <a href="https://github.com/SomeNobody21112/llama.cpp/commit/f9965505baf55b466b309c81b381a5fb8c1c4b20">llama.cpp fork</a>. Submitted an <a href="https://github.com/anthropics/claude-agent-sdk-python/pull/1398">open Claude Agent SDK PR</a> to align Python session lookup with the CLI for paths containing non-BMP characters.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Selected Engineering Projects</h2>
+      <div class="entry">
+        <h3><a href="https://github.com/SomeNobody21112/ICHNOVA">ICHNOVA</a> · Signal decoding and evaluation</h3>
+        <p>Built a blind radio decoder from first principles and tested it on real broadcasts. A payload-reliability check withheld 52 of 54 wrong answers on synthetic Doppler captures, with zero losses among 1,278 previously correct decodes in the regression comparison.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536233202017894402/">Alfred</a> · Voice agent for Linux</h3>
+        <p>Built a voice assistant with browser and native-app controls, user approval for consequential actions, model and voice fallbacks, and research tasks that can resume after restart.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://github.com/SomeNobody21112/Thadam">Thadam</a> · Smart India Hackathon team lead</h3>
+        <p>Led a six-person team building a public-works audit prioritization system. Used sentence embeddings, peer comparisons, anomaly detection, and completion-risk modelling across 476,781 lifecycle events.</p>
+      </div>
+    </section>
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <p><strong>Software:</strong> Python, TypeScript, FastAPI, React, Docker, Git, GitHub Actions, pytest</p>
+      <p><strong>Applied AI:</strong> NumPy, SciPy, scikit-learn, sentence embeddings, vision-language models, OCR, model quantization, evaluation and regression testing</p>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <p><strong>St. Joseph’s Institute of Technology, Chennai</strong> · B.E. Computer Science and Engineering · 2025–2029 · CGPA 8.03</p>
+      <p><strong>Oracle credentials:</strong> Oracle Cloud Infrastructure Certified AI Foundations Associate and Oracle Agentic AI Certified Foundations Associate</p>
+    </section>
+  </main>
+</body>
+</html>

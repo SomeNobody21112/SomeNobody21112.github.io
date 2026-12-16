@@ -434,17 +434,17 @@
     if (has(q, "whatsapp", "phone", "number", "call"))
       return { text: "I don't hand numbers to strangers, that's how the state finds you. But — " + pick(LINES.dad), dad: true };
     if (has(q, "who is", "about him", "your dad", "your owner", "your human", "sri ", "ramaanuja", "dasan"))
-      return { text: "My dad is Sri Ramaanuja Dasan — second-year CSE, Forward Deployed Engineer at WinVinaya, ships AI that real humans use. He feeds me on time. He'd make an excellent commissar." };
+      return { text: "My dad is Sri Ramaanuja Dasan — a second-year CSE student who built RAWRS during his WinVinaya internship and ships software for real workflows. He feeds me on time. He'd make an excellent commissar." };
     if (has(q, "project", "built", "portfolio", "made", "shipped", " work"))
-      return { text: "He built RAWRS (vision-language doc accessibility, used daily at WinVinaya), Thadam (audit intelligence over 476,781 events, led 6 people), ICHNOVA (a blind radio-signal decoder — 30/30, zero false accepts), and merged a bit-exact quantizer into llama.cpp. Ask about any of them." };
+      return { text: "He built RAWRS (vision-language doc accessibility, built for WinVinaya remediators), Thadam (audit intelligence over 476,781 events, led 6 people), ICHNOVA (a blind radio-signal decoder — 30/30, zero false accepts), and merged a bit-exact quantizer into llama.cpp. Ask about any of them." };
     if (has(q, "rawrs", "accessibility", "document", "vision language", "vlm"))
-      return { text: "RAWRS: a vision-language system turning inaccessible PDFs into clean screen-reader-ready DOCX — three hours of human work down to ten, twenty minutes. Real teams at WinVinaya open it daily. Means of production, seized." };
+      return { text: "RAWRS: a vision-language system turning inaccessible PDFs into clean screen-reader-ready DOCX — about three hours down to ten to twenty minutes on one academic document. He built it during his WinVinaya internship. Means of production, seized." };
     if (has(q, "thadam", "audit", "survival", "forensic"))
       return { text: "Thadam: audit intelligence over 476,781 lifecycle events — sentence embeddings, learned archetypes, Cox survival risk. He led six comrades. Surfaces leads for inspectors, never verdicts. Dialectically responsible." };
     if (has(q, "ichnova", "radio", "signal", "decoder", "wwv", "viterbi"))
       return { text: "ICHNOVA: a blind radio-signal decoder built from first principles. 30 of 30 held-out, zero false accepts, verified on real WWV / WWVB / DCF77. He hears the numbers stations. So do I." };
     if (has(q, "llama", "open source", "opensource", "quant", " pr ", "contribution"))
-      return { text: "He merged into llama.cpp — PR #30630, bit-exact 2-bit quantization. A model sixteen times lighter, still speaks. The people's weights." };
+      return { text: "He merged into llama.cpp — PR #30630. NumPy quantization for 1-bit and 2-bit GGUF formats, checked bit for bit against C. The people's weights." };
     if (has(q, "skill", "stack", " tech", "language", "good at"))
       return { text: "AI/ML, LLMs, model quantization, signal processing, Python, C/C++, FastAPI, React. He tests against benchmarks and held-out sets. Rigor: also a communist value." };
     if (has(q, "education", "college", "study", "student", "degree", "cgpa", "university"))
