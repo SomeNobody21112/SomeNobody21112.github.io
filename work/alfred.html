@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alfred — case study · Sri Ramaanuja Dasan</title>
+<meta name="description" content="A Linux voice assistant with approval controls, resumable research and a voice-in-noise regression set." />
+<meta property="og:title" content="Alfred — case study" />
+<meta property="og:image" content="https://somenobody21112.github.io/assets/work-alfred.png" />
+<link rel="canonical" href="https://somenobody21112.github.io/work/alfred.html" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="../css/styles.css?v=20261115" />
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+</head>
+<body class="case-page">
+<a class="skip" href="#case">Skip to content</a>
+<header class="case-nav"><a href="../#work">← All work</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536233202017894402/">Project write-up ↗</a></header>
+
+<main id="case" class="case" tabindex="-1">
+  <p class="sec-head__idx">Personal project · Linux · 2026</p>
+  <h1 class="case__title">Alfred</h1>
+  <p class="case__lede">A voice assistant that can use browser and desktop controls, ask for approval before consequential actions, and pick up a research task after a restart.</p>
+
+  <dl class="case__facts">
+    <div><dt>Role</dt><dd>Builder of the assistant and its desktop integrations</dd></div>
+    <div><dt>Stack</dt><dd>Linux, Rust, Python, AT-SPI, Silero VAD</dd></div>
+  </dl>
+
+  <figure class="case__fig"><img src="../assets/work-alfred.png" width="1272" height="300" style="view-transition-name:shot-alfred" alt="Four animation states of Alfred’s red-dot desktop orb" /></figure>
+
+  <section class="case__sec">
+    <h2>Hearing a reply over music</h2>
+    <p>The original follow-up detector waited for speech to be much louder than the room. With music already playing, it often missed my reply. I mixed 40 recordings of my own voice over background audio and ran the same set through both detectors. The loudness threshold detected 5 of 40 replies. Silero voice activity detection detected all 40 on that test set.</p>
+  </section>
+
+  <section class="case__sec">
+    <h2>When the assistant can act</h2>
+    <p>Alfred looks up browser controls by role and name, keeps track of the intended tab and account, and asks for desktop approval before changing a page. Native apps use their accessibility controls. Keeping those paths distinct made the approval boundary easier to test.</p>
+  </section>
+
+  <section class="case__sec">
+    <h2>What survives failure</h2>
+    <p>The tests cover hidden windows, reopened tabs and interrupted tool calls. Research tasks persist through a restart, and the assistant can fall back to a different model or text-to-speech engine when a provider fails.</p>
+  </section>
+
+  <nav class="case__next" aria-label="More case studies"><a href="thadam.html"><span>Next</span>Thadam →</a></nav>
+</main>
+</body>
+</html>

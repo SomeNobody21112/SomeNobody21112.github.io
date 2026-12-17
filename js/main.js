@@ -230,6 +230,8 @@
 
     var projects = {
       rawrs: ["RAWRS", "document AI and reviewer tools · WinVinaya internship", "work/rawrs.html"],
+      teekay: ["Teekay Non Woven", "customer catalogue, quote flow and owner admin", "work/teekay.html"],
+      alfred: ["Alfred", "Linux voice agent with approval controls and resumable research", "work/alfred.html"],
       thadam: ["Thadam", "audit intelligence over 476,781 lifecycle events", "work/thadam.html"],
       ichnova: ["ICHNOVA", "blind radio-signal decoder tested on real broadcasts", "work/ichnova.html"],
       llama: ["llama.cpp #30630", "merged NumPy Q1_0/Q2_0 GGUF quantization", "https://github.com/ggml-org/llama.cpp/pull/30630"]
@@ -238,7 +240,7 @@
 
     function neofetch() {
       var art = ["   ____  ____  ____", "  / ___||  _ \\|  _ \\", "  \\___ \\| |_) | | | |", "   ___) |  _ <| |_| |", "  |____/|_| \\_\\____/"];
-      var info = ["visitor@srd", "-----------", "host: St. Joseph's Inst. of Tech", "role: AI / ML Engineer", "shell: zsh", "editor: VS Code · nvim", "stack: Python · TS · FastAPI · React", "merged: llama.cpp #30630", "uptime: 2nd year — shipping daily"];
+      var info = ["visitor@srd", "-----------", "host: St. Joseph's Inst. of Tech", "focus: Forward Deployed Engineering", "shell: zsh", "editor: VS Code · nvim", "stack: Python · TS · FastAPI · React", "merged: llama.cpp #30630", "education: B.E. CSE student"];
       var n = Math.max(art.length, info.length), rows = [];
       for (var i = 0; i < n; i++) rows.push('<span class="asc">' + esc(pad(art[i] || "", 24)) + '</span><span class="mut">' + esc(info[i] || "") + "</span>");
       return rows.join("\n");
@@ -250,7 +252,7 @@
           '  <span class="cmd">whoami</span>     who I am',
           '  <span class="cmd">about</span>      the longer version',
           '  <span class="cmd">ls</span>         list projects',
-          '  <span class="cmd">open</span> &lt;x&gt;   open one (rawrs · thadam · ichnova · llama)',
+          '  <span class="cmd">open</span> &lt;x&gt;   open a project from ls',
           '  <span class="cmd">skills</span>     the toolkit',
           '  <span class="cmd">contact</span>    where to find me',
           '  <span class="cmd">goto</span> &lt;x&gt;   jump to work · about · path · oss · cat · contact',
@@ -263,7 +265,7 @@
       about: function () { return "I build AI software around real workflows, from customer delivery to evaluation and open-source systems work. I measure against benchmarks and keep systems reviewable and reversible. Long game: found my own company."; },
       ls: function () { return Object.keys(projects).map(function (k) { var p = projects[k]; return '<span class="cmd">' + pad(k, 10) + '</span><span class="mut">' + esc(p[1]) + "</span>"; }).join("\n"); },
       open: function (a) {
-        if (!a) return "usage: open &lt;rawrs|thadam|ichnova|llama&gt;";
+        if (!a) return "usage: open &lt;project&gt; — run ls to see projects";
         var p = projects[a.toLowerCase()];
         if (!p) return "not found: " + esc(a) + " — try: " + Object.keys(projects).join(", ");
         go(p[2]); return 'opening <a href="' + p[2] + '">' + esc(p[0]) + "</a> …";
