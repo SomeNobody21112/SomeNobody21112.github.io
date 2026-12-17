@@ -231,7 +231,7 @@
     var projects = {
       rawrs: ["RAWRS", "document AI and reviewer tools · WinVinaya internship", "work/rawrs.html"],
       thadam: ["Thadam", "audit intelligence over 476,781 lifecycle events", "work/thadam.html"],
-      ichnova: ["ICHNOVA", "blind radio-signal decoder, 30/30 held-out", "work/ichnova.html"],
+      ichnova: ["ICHNOVA", "blind radio-signal decoder tested on real broadcasts", "work/ichnova.html"],
       llama: ["llama.cpp #30630", "merged NumPy Q1_0/Q2_0 GGUF quantization", "https://github.com/ggml-org/llama.cpp/pull/30630"]
     };
     function go(url) { if (/^work\//.test(url)) { location.href = url; return; } try { window.open(url, "_blank", "noopener"); } catch (e) {} }
@@ -694,7 +694,7 @@
         if (list) list.innerHTML = top.map(function (x) {
           var star = x.stargazers_count > 0 ? "  ·  ★ " + x.stargazers_count : "";
           // ponytail: tiny fallback map for repos with no GitHub description
-          var DESC = { ichnova: "Blind radio-signal decoder from first principles — 30/30 held-out, zero false accepts." };
+          var DESC = { ichnova: "Blind radio-signal decoder tested on real broadcasts and synthetic Doppler captures." };
           var d = x.description || DESC[x.name.toLowerCase()] || "";
           return '<li class="gh__repo"><a href="' + esc(x.html_url) + '" target="_blank" rel="noopener" data-cursor>' + esc(x.name) + ' ↗</a>' +
             '<p>' + (d ? esc(d) : "—") + '</p>' +

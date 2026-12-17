@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>ICHNOVA — case study · Sri Ramaanuja Dasan</title>
-<meta name="description" content="ICHNOVA: a receiver that decodes a raw radio capture with no known settings. Held-out benchmark 30/30 with 0 false accepts." />
+<meta name="description" content="ICHNOVA: a receiver that decodes a raw radio capture with no known settings. Tested on real broadcasts and evaluated against synthetic Doppler failure cases." />
 <meta property="og:title" content="ICHNOVA — case study" />
 <meta property="og:image" content="https://SomeNobody21112.github.io/assets/work-ichnova.png" />
 <link rel="canonical" href="https://somenobody21112.github.io/work/ichnova.html" />
@@ -23,7 +23,7 @@
 
   <dl class="case__facts">
     <div><dt>Role</dt><dd>Sole developer</dd></div>
-    <div><dt>Result</dt><dd>30/30 held-out, 0 false accepts</dd></div>
+    <div><dt>Result</dt><dd>52 of 54 wrong payloads withheld in a synthetic Doppler experiment</dd></div>
     <div><dt>Stack</dt><dd>Python, NumPy, SciPy, React 19, TypeScript, Vite, Docker</dd></div>
   </dl>
 
@@ -46,8 +46,8 @@
 
   <section class="case__sec">
     <h2>Result</h2>
-    <p class="case__big">30/30</p>
-    <p>On the held-out benchmark, with 0 false accepts.</p>
+    <p class="case__big">52 of 54</p>
+    <p>A payload-reliability check withheld 52 of 54 wrong answers on synthetic Doppler captures. Two still passed. The regression comparison retained all 1,278 previously correct decodes. <a href="https://github.com/SomeNobody21112/ICHNOVA#space-ground-segment">Benchmark method and limitations</a>.</p>
   </section>
 
   <section class="case__sec">

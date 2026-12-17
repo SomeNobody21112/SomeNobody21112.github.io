@@ -436,7 +436,7 @@
     if (has(q, "who is", "about him", "your dad", "your owner", "your human", "sri ", "ramaanuja", "dasan"))
       return { text: "My dad is Sri Ramaanuja Dasan — a second-year CSE student who built RAWRS during his WinVinaya internship and ships software for real workflows. He feeds me on time. He'd make an excellent commissar." };
     if (has(q, "project", "built", "portfolio", "made", "shipped", " work"))
-      return { text: "He built RAWRS (vision-language doc accessibility, built for WinVinaya remediators), Thadam (audit intelligence over 476,781 events, led 6 people), ICHNOVA (a blind radio-signal decoder — 30/30, zero false accepts), and merged a bit-exact quantizer into llama.cpp. Ask about any of them." };
+      return { text: "He built RAWRS (vision-language doc accessibility, built for WinVinaya remediators), Thadam (audit intelligence over 476,781 events, led 6 people), ICHNOVA (a blind radio-signal decoder tested on real broadcasts), and merged a bit-exact quantizer into llama.cpp. Ask about any of them." };
     if (has(q, "rawrs", "accessibility", "document", "vision language", "vlm"))
       return { text: "RAWRS: a vision-language system turning inaccessible PDFs into clean screen-reader-ready DOCX — about three hours down to ten to twenty minutes on one academic document. He built it during his WinVinaya internship. Means of production, seized." };
     if (has(q, "thadam", "audit", "survival", "forensic"))
