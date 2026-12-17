@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sri Ramaanuja Dasan — Résumé</title>
   <style>
-    @page { size: A4; margin: 12mm 14mm; }
+    @page { size: A4; margin: 13mm 15mm; }
     * { box-sizing: border-box; }
-    body { max-width: 184mm; margin: 16px auto; padding: 0 14px; color: #182129; font: 10.5pt/1.25 Arial, sans-serif; }
-    h1 { margin: 0; font-size: 23pt; line-height: 1.07; color: #142637; }
-    .target { margin-top: 3px; font-size: 11pt; font-weight: 700; }
-    .contact, .context { color: #344758; }
-    .contact { margin: 4px 0 7px; font-size: 9.5pt; }
+    body { max-width: 188mm; margin: 20px auto; padding: 0 16px; color: #182129; font: 10.75pt/1.3 Arial, sans-serif; }
+    h1 { margin: 0; font-size: 25pt; line-height: 1.08; color: #142637; }
+    .target { margin-top: 4px; font-size: 11.5pt; font-weight: 700; }
+    .contact { margin: 4px 0 8px; color: #344758; font-size: 10pt; }
+    .contact a { overflow-wrap: anywhere; }
     a { color: #174f73; text-underline-offset: 2px; }
-    h2 { margin: 8px 0 4px; padding-bottom: 1px; border-bottom: 1px solid #8b9aa6; color: #142637; font-size: 11pt; }
-    h3 { margin: 5px 0 2px; color: #142637; font-size: 10.5pt; }
-    p { margin: 0 0 3px; }
-    ul { margin: 1px 0 5px; padding-left: 16px; }
-    li { margin-bottom: 2px; }
+    h2 { margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #8b9aa6; color: #142637; font-size: 11pt; break-after: avoid; }
+    h3 { margin: 6px 0 2px; color: #142637; font-size: 10.5pt; }
+    p { margin: 0 0 2px; }
+    ul { margin: 1px 0 4px; padding-left: 16px; }
+    li + li { margin-top: 2px; }
     .entry { break-inside: avoid; }
     .skills p { margin: 0 0 2px; }
     @media print { body { max-width: none; margin: 0; padding: 0; } }
@@ -26,64 +26,68 @@
 <body>
   <header>
     <h1>Sri Ramaanuja Dasan</h1>
-    <p class="target">Forward Deployed Engineering · Applied AI &amp; ML Systems</p>
-    <p class="contact">Chennai, India · <a href="https://somenobody21112.github.io/">somenobody21112.github.io</a> · <a href="https://github.com/SomeNobody21112">github.com/SomeNobody21112</a> · <a href="https://www.linkedin.com/in/sri-ramaanuja-dasan/">LinkedIn</a></p>
-    <p>B.E. Computer Science and Engineering student seeking internships. Built software around customer workflows, shipped a document AI tool used by remediators, and contributed upstream to llama.cpp.</p>
+    <p class="target">Forward Deployed Engineering · Applied AI &amp; Software Engineering</p>
+    <p class="contact">Chennai, India · <a href="mailto:sriramaanujadasan2007@gmail.com">sriramaanujadasan2007@gmail.com</a><br>
+      <a href="https://somenobody21112.github.io/">somenobody21112.github.io</a> · <a href="https://github.com/SomeNobody21112">github.com/SomeNobody21112</a> · <a href="https://www.linkedin.com/in/sri-ramaanuja-dasan/">LinkedIn</a></p>
   </header>
   <main>
     <section>
       <h2>Experience</h2>
       <div class="entry">
-        <h3>WinVinaya InfoSystems · Software Engineer Intern, AI Document Intelligence &amp; Accessibility</h3>
-        <p class="context">Bangalore, India · 2026 internship</p>
+        <h3>WinVinaya InfoSystems · Software Engineer Intern · 2026</h3>
         <ul>
-          <li>Built <a href="https://github.com/winvinayainfosystemsindia/RAWRS---V1">RAWRS</a> as sole developer with Python, FastAPI, OCR, and Qwen2.5-VL. Remediation for one academic document went from about 3 hours manually to 10–20 minutes with RAWRS.</li>
-          <li>Consolidated about 550 validation flags into 165 distinct actions in one review queue while preserving supporting evidence. Built a regression suite and 10-document benchmark for the project.</li>
+          <li>Built <a href="https://somenobody21112.github.io/work/rawrs.html">RAWRS</a> as sole developer. Remediators used it to turn PDFs into accessible DOCX. For one academic document, remediation dropped from <strong>about 3 hours to 10–20 minutes</strong>.</li>
+          <li>Integrated OCR, layout analysis and Qwen2.5-VL alt text in a Python/FastAPI pipeline. Consolidated about 550 validation flags into 165 review actions while preserving the evidence.</li>
+          <li>Built a <strong>1,296-test regression suite</strong> and a 10-document benchmark to evaluate pipeline changes.</li>
         </ul>
       </div>
       <div class="entry">
-        <h3>Teekay Non Woven · Freelance Software Developer</h3>
-        <p class="context">Sivakasi, India · 2026</p>
+        <h3>Teekay Non Woven · Freelance Software Developer · 2026</h3>
         <ul>
-          <li>Shipped a <a href="https://www.teekaynonwoven.com/catalogue/">45-item catalogue</a> and a self-serve admin for product and price updates. Planned domain cutover around business email continuity and built search, filters, and quote flows.</li>
+          <li>Shipped a searchable <a href="https://www.teekaynonwoven.com/catalogue/">45-product catalogue</a> and quote flow for a manufacturer using TypeScript, Astro and Cloudflare Pages.</li>
+          <li>Built an owner-facing admin with validation and previews for bulk price updates. Planned the domain cutover around business email continuity.</li>
         </ul>
       </div>
     </section>
     <section>
-      <h2>Open Source</h2>
+      <h2>Open Source Contributions</h2>
       <div class="entry">
         <h3>llama.cpp · <a href="https://github.com/ggml-org/llama.cpp/pull/30630">Merged PR #30630</a> · October 2026</h3>
-        <p>Implemented NumPy quantization and dequantization for Q1_0 and Q2_0 GGUF formats in gguf-py. Matched the C reference bit for bit in 66 checks across 27 quantization types.</p>
+        <ul>
+          <li>Added NumPy quantization and dequantization for Q1_0 and Q2_0 GGUF formats in gguf-py. Verified bit-for-bit agreement with the C reference in 66 checks across 27 formats.</li>
+        </ul>
       </div>
       <div class="entry">
         <h3>Additional contributions</h3>
-        <p>Implemented sparse and ColBERT retrieval heads for BGE-M3 on a <a href="https://github.com/SomeNobody21112/llama.cpp/commit/f9965505baf55b466b309c81b381a5fb8c1c4b20">llama.cpp fork</a>. Submitted an <a href="https://github.com/anthropics/claude-agent-sdk-python/pull/1398">open Claude Agent SDK PR</a> to align Python session lookup with the CLI for paths containing non-BMP characters.</p>
+        <p>Added BGE-M3 sparse and ColBERT retrieval to a <a href="https://github.com/SomeNobody21112/llama.cpp/commit/f9965505baf55b466b309c81b381a5fb8c1c4b20">llama.cpp fork</a>. Submitted a <a href="https://github.com/anthropics/claude-agent-sdk-python/pull/1398">Claude Agent SDK PR</a> to fix Python session lookup for paths with non-BMP Unicode characters, such as emoji.</p>
       </div>
     </section>
     <section>
-      <h2>Selected Engineering Projects</h2>
+      <h2>Selected Projects</h2>
       <div class="entry">
-        <h3><a href="https://github.com/SomeNobody21112/ICHNOVA">ICHNOVA</a> · Signal decoding and evaluation</h3>
-        <p>Built a blind radio decoder from first principles and tested it on real broadcasts. A payload-reliability check withheld 52 of 54 wrong answers on synthetic Doppler captures, with zero losses among 1,278 previously correct decodes in the regression comparison.</p>
+        <h3><a href="https://somenobody21112.github.io/work/alfred.html">Alfred</a> · Linux voice agent</h3>
+        <p>Built Rust desktop tools and browser controls with user approval for consequential actions and research that resumes after restart. Replaced a volume threshold with Silero VAD, improving reply detection from <strong>5/40 to 40/40</strong> on the same noisy recordings.</p>
       </div>
       <div class="entry">
-        <h3><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536233202017894402/">Alfred</a> · Voice agent for Linux</h3>
-        <p>Built a voice assistant with browser and native-app controls, user approval for consequential actions, model and voice fallbacks, and research tasks that can resume after restart.</p>
+        <h3><a href="https://github.com/SomeNobody21112/ICHNOVA">ICHNOVA</a> · Blind radio decoding</h3>
+        <p>Built a Python decoder that recovered signals from real broadcasts without preset signal parameters. On synthetic Doppler captures, a confidence check withheld 52 of 54 wrong payloads and preserved all 1,278 previously correct decodes in the regression comparison.</p>
       </div>
       <div class="entry">
-        <h3><a href="https://github.com/SomeNobody21112/Thadam">Thadam</a> · Smart India Hackathon team lead</h3>
-        <p>Led a six-person team building a public-works audit prioritization system. Used sentence embeddings, peer comparisons, anomaly detection, and completion-risk modelling across 476,781 lifecycle events.</p>
+        <h3><a href="https://github.com/SomeNobody21112/Thadam">Thadam</a> · Smart India Hackathon 2026</h3>
+        <p>Led a six-person team that built an audit lead ranking system using sentence embeddings, nearest neighbor comparisons, survival models and anomaly detection across <strong>476,781 public works events</strong>.</p>
       </div>
     </section>
     <section class="skills">
       <h2>Technical Skills</h2>
-      <p><strong>Software:</strong> Python, TypeScript, FastAPI, React, Docker, Git, GitHub Actions, pytest</p>
-      <p><strong>Applied AI:</strong> NumPy, SciPy, scikit-learn, sentence embeddings, vision-language models, OCR, model quantization, evaluation and regression testing</p>
+      <p><strong>Languages:</strong> Python, TypeScript, C++, Rust</p>
+      <p><strong>Software:</strong> FastAPI, React, Linux, Docker, Git, GitHub Actions, pytest</p>
+      <p><strong>Applied AI:</strong> NumPy, SciPy, scikit-learn, model quantization, vision-language models, OCR, evaluation</p>
     </section>
     <section>
       <h2>Education</h2>
-      <p><strong>St. Joseph’s Institute of Technology, Chennai</strong> · B.E. Computer Science and Engineering · 2025–2029 · CGPA 8.03</p>
-      <p><strong>Oracle credentials:</strong> Oracle Cloud Infrastructure Certified AI Foundations Associate and Oracle Agentic AI Certified Foundations Associate</p>
+      <p><strong>St. Joseph’s Institute of Technology, Chennai</strong></p>
+      <p>B.E. Computer Science and Engineering · Expected 2029 · CGPA 8.03</p>
+      <p>Won the college’s internal Smart India Hackathon selection in 2025 and 2026.</p>
     </section>
   </main>
 </body>

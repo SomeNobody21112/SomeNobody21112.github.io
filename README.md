@@ -42,6 +42,21 @@ Regenerate the optimised image + ASCII art from a source photo:
 python scripts/assets.py <source.jpg> assets
 ```
 
+## Update the résumé
+
+Edit `assets/resume.html`, then regenerate `assets/resume.pdf` from the repository root.
+Use Chrome or Chromium and Poppler (`pdfinfo` and `pdftotext`):
+
+```bash
+chromium --headless --no-pdf-header-footer \
+  --print-to-pdf=assets/resume.pdf "file://$(pwd)/assets/resume.html"
+python3 scripts/check-resume.py
+```
+
+The check verifies one tagged page, text extraction in source order, and clickable
+links. Commit both résumé files together. GitHub Pages serves the PDF from the
+portfolio’s existing résumé links.
+
 ## Deploy
 
 GitHub Pages serves `main` at the repo root (`.nojekyll` keeps `js/` intact). Push to deploy.
